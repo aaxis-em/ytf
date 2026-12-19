@@ -1,0 +1,948 @@
+{
+  "groups": [
+    {
+      "groupId": 1,
+      "groupName": "Ad Blocking",
+      "displayNumber": 1
+    },
+    {
+      "groupId": 2,
+      "groupName": "Privacy",
+      "displayNumber": 2
+    },
+    {
+      "groupId": 3,
+      "groupName": "Security",
+      "displayNumber": 3
+    },
+    {
+      "groupId": 4,
+      "groupName": "Language-specific",
+      "displayNumber": 5
+    },
+    {
+      "groupId": 5,
+      "groupName": "Annoyances",
+      "displayNumber": 4
+    }
+  ],
+  "tags": [
+    {
+      "tagId": 1,
+      "keyword": "ultimate"
+    },
+    {
+      "tagId": 2,
+      "keyword": "default:enabled"
+    },
+    {
+      "tagId": 3,
+      "keyword": "default:visible"
+    },
+    {
+      "tagId": 5,
+      "keyword": "lang:en"
+    },
+    {
+      "tagId": 6,
+      "keyword": "lang:nl"
+    },
+    {
+      "tagId": 7,
+      "keyword": "lang:es"
+    },
+    {
+      "tagId": 8,
+      "keyword": "lang:pt"
+    },
+    {
+      "tagId": 9,
+      "keyword": "lang:tr"
+    },
+    {
+      "tagId": 10,
+      "keyword": "lang:ru"
+    },
+    {
+      "tagId": 11,
+      "keyword": "lang:bg"
+    },
+    {
+      "tagId": 12,
+      "keyword": "lang:zh"
+    },
+    {
+      "tagId": 13,
+      "keyword": "lang:cs"
+    },
+    {
+      "tagId": 14,
+      "keyword": "lang:sk"
+    },
+    {
+      "tagId": 15,
+      "keyword": "lang:it"
+    },
+    {
+      "tagId": 16,
+      "keyword": "lang:lv"
+    },
+    {
+      "tagId": 17,
+      "keyword": "lang:pl"
+    },
+    {
+      "tagId": 18,
+      "keyword": "lang:et"
+    },
+    {
+      "tagId": 19,
+      "keyword": "lang:fa"
+    },
+    {
+      "tagId": 20,
+      "keyword": "lang:sv"
+    },
+    {
+      "tagId": 21,
+      "keyword": "lang:ko"
+    },
+    {
+      "tagId": 22,
+      "keyword": "lang:de"
+    },
+    {
+      "tagId": 23,
+      "keyword": "lang:vi"
+    },
+    {
+      "tagId": 24,
+      "keyword": "lang:ja"
+    },
+    {
+      "tagId": 25,
+      "keyword": "lang:fi"
+    },
+    {
+      "tagId": 26,
+      "keyword": "lang:hu"
+    },
+    {
+      "tagId": 27,
+      "keyword": "lang:fr"
+    },
+    {
+      "tagId": 28,
+      "keyword": "lang:id"
+    },
+    {
+      "tagId": 29,
+      "keyword": "build:dev"
+    },
+    {
+      "tagId": 30,
+      "keyword": "lang:ar"
+    },
+    {
+      "tagId": 31,
+      "keyword": "lang:he"
+    },
+    {
+      "tagId": 32,
+      "keyword": "lang:lt"
+    },
+    {
+      "tagId": 33,
+      "keyword": "lang:th"
+    },
+    {
+      "tagId": 34,
+      "keyword": "lang:uk"
+    },
+    {
+      "tagId": 35,
+      "keyword": "lang:ro"
+    },
+    {
+      "tagId": 36,
+      "keyword": "lang:no"
+    },
+    {
+      "tagId": 37,
+      "keyword": "lang:hi"
+    },
+    {
+      "tagId": 38,
+      "keyword": "lang:sr"
+    },
+    {
+      "tagId": 39,
+      "keyword": "lang:mk"
+    }
+  ],
+  "filters": [
+    {
+      "filterId": 1,
+      "name": "Ultimate Ad Filter",
+      "description": "AdBlocker Ultimate Ad Filter blocks ads, pop-ups, banners, and other ads on all websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/1.txt",
+      "version": "1.0.36.50",
+      "timeUpdated": "2026-11-23T09:00:53.672Z",
+      "groupId": 1,
+      "tags": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "checksum": "90a76866950d3179b5108de9c4bc5ae7",
+      "homepage": "https://adblockultimate.net/filters",
+      "expires": 864000,
+      "displayNumber": 1,
+      "rulesCount": 134314
+    },
+    {
+      "filterId": 2,
+      "name": "Ultimate Privacy Filter",
+      "description": "AdBlocker Ultimate Privacy Filter blocks all known tracking technologies and provides you with more private browsing.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/2.txt",
+      "version": "1.0.11.23",
+      "timeUpdated": "2026-11-23T07:01:18.366Z",
+      "groupId": 2,
+      "tags": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "checksum": "5ee9cbd7db3baa9854d50c70a331dfb9",
+      "homepage": "https://adblockultimate.net/filters",
+      "expires": 864000,
+      "displayNumber": 1,
+      "rulesCount": 440726
+    },
+    {
+      "filterId": 3,
+      "name": "Ultimate Security Filter",
+      "description": "AdBlocker Ultimate Security Filter blocks malicious websites, phishing sites, malware, and other online threats.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/3.txt",
+      "version": "1.0.2.10",
+      "timeUpdated": "2026-11-22T20:00:36.719Z",
+      "groupId": 3,
+      "tags": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "checksum": "d631af281b99f881c60c3da9ab39b427",
+      "homepage": "https://adblockultimate.net/filters",
+      "expires": 864000,
+      "displayNumber": 1,
+      "rulesCount": 4809
+    },
+    {
+      "filterId": 4,
+      "name": "Dutch filter",
+      "description": "Removes ads from Dutch websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/4.txt",
+      "version": "1.0.0.30",
+      "timeUpdated": "2026-11-14T00:00:46.698Z",
+      "groupId": 4,
+      "tags": [
+        6
+      ],
+      "checksum": "36293be34b6159e4a3bf8aeac3b8c799",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1981
+    },
+    {
+      "filterId": 5,
+      "name": "Spanish/Portuguese filter",
+      "description": "Removes ads from Spanish/Portuguese websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/5.txt",
+      "version": "1.0.1.89",
+      "timeUpdated": "2026-11-19T12:00:37.622Z",
+      "groupId": 4,
+      "tags": [
+        7,
+        8
+      ],
+      "checksum": "2a4205bde8996e515d84f00deca84939",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 5843
+    },
+    {
+      "filterId": 6,
+      "name": "Turkish filter",
+      "description": "Removes ads from Turkish websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/6.txt",
+      "version": "1.0.4.30",
+      "timeUpdated": "2026-11-23T04:00:35.350Z",
+      "groupId": 4,
+      "tags": [
+        9
+      ],
+      "checksum": "3dbf8f419b230793a65581b37d6affb2",
+      "homepage": "https://fanboy.co.nz/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 6112
+    },
+    {
+      "filterId": 7,
+      "name": "Russian filter",
+      "description": "Removes ads from Russian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/7.txt",
+      "version": "1.0.2.90",
+      "timeUpdated": "2026-11-22T20:00:40.832Z",
+      "groupId": 4,
+      "tags": [
+        10
+      ],
+      "checksum": "551fd19ba03ef5ce7a088360ddd69259",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 17504
+    },
+    {
+      "filterId": 8,
+      "name": "Bulgarian list",
+      "description": "Removes ads from Bulgarian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/8.txt",
+      "version": "1.0.0.0",
+      "timeUpdated": "2026-05-12T11:58:19.362Z",
+      "groupId": 4,
+      "tags": [
+        11
+      ],
+      "checksum": "967ed48729bb439d584b616dffba195e",
+      "homepage": "https://github.com/RealEnder/adblockbg/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1150
+    },
+    {
+      "filterId": 9,
+      "name": "EasyList China",
+      "description": "Removes ads from Chinese websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/9.txt",
+      "version": "1.0.6.87",
+      "timeUpdated": "2026-11-23T08:00:42.526Z",
+      "groupId": 4,
+      "tags": [
+        12
+      ],
+      "checksum": "5a1d507f1bdf38b9fe42cd141b978733",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 20769
+    },
+    {
+      "filterId": 10,
+      "name": "EasyList Czech and Slovak",
+      "description": "Removes ads from Czech and Slovak websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/10.txt",
+      "version": "1.0.0.6",
+      "timeUpdated": "2026-11-06T20:00:54.702Z",
+      "groupId": 4,
+      "tags": [
+        13,
+        14
+      ],
+      "checksum": "f01418031ea86bf0ec88c07cf694438d",
+      "homepage": "https://github.com/tomasko126/easylistczechandslovak",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 725
+    },
+    {
+      "filterId": 11,
+      "name": "EasyList Italy",
+      "description": "Removes ads from Italian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/11.txt",
+      "version": "1.0.11.40",
+      "timeUpdated": "2026-11-23T08:00:43.030Z",
+      "groupId": 4,
+      "tags": [
+        15
+      ],
+      "checksum": "939a8a5b8e40eaefbfd4636471916db9",
+      "homepage": "https://github.com/easylist/easylistitaly/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 4212
+    },
+    {
+      "filterId": 12,
+      "name": "Latvian List",
+      "description": "Removes ads from Latvian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/12.txt",
+      "version": "1.0.0.1",
+      "timeUpdated": "2026-05-19T07:40:53.779Z",
+      "groupId": 4,
+      "tags": [
+        16
+      ],
+      "checksum": "171ab3d514c9dc39eca4c1f5a62c1475",
+      "homepage": "https://github.com/Latvian-List/adblock-latvian",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 430
+    },
+    {
+      "filterId": 13,
+      "name": "EasyList Polish",
+      "description": "Removes ads from Polish websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/13.txt",
+      "version": "1.0.11.41",
+      "timeUpdated": "2026-11-23T08:00:43.479Z",
+      "groupId": 4,
+      "tags": [
+        17
+      ],
+      "checksum": "d1a28db8558127a02f0c1201ad56934d",
+      "homepage": "https://github.com/easylistpolish/easylistpolish",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 3358
+    },
+    {
+      "filterId": 14,
+      "name": "Estonian List",
+      "description": "Removes ads from Estonian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/14.txt",
+      "version": "1.0.0.0",
+      "timeUpdated": "2026-05-12T11:58:21.141Z",
+      "groupId": 4,
+      "tags": [
+        18
+      ],
+      "checksum": "ae72080e8dff3432da8950b9d1403ebe",
+      "homepage": "https://github.com/sander85/uBO-et",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 458
+    },
+    {
+      "filterId": 15,
+      "name": "PersianBlocker",
+      "description": "Removes ads from Persian/Farsi websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/15.txt",
+      "version": "1.0.0.15",
+      "timeUpdated": "2026-06-17T12:00:44.307Z",
+      "groupId": 4,
+      "tags": [
+        19
+      ],
+      "checksum": "e4a2a260747c442e7f32ae511c08a770",
+      "homepage": "https://github.com/MasterKia/PersianBlocker",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 2709
+    },
+    {
+      "filterId": 16,
+      "name": "Frellwit's Swedish Filter",
+      "description": "Removes ads from Swedish websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/16.txt",
+      "version": "1.0.1.37",
+      "timeUpdated": "2026-11-23T08:00:44.497Z",
+      "groupId": 4,
+      "tags": [
+        20
+      ],
+      "checksum": "a6d7f62a4dfd7e87c214b166247908cc",
+      "homepage": "https://github.com/lassekongo83/Frellwits-filter-lists",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 3734
+    },
+    {
+      "filterId": 17,
+      "name": "List-KR",
+      "description": "Removes ads from Korean websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/17.txt",
+      "version": "1.0.1.78",
+      "timeUpdated": "2026-11-21T16:00:57.599Z",
+      "groupId": 4,
+      "tags": [
+        21
+      ],
+      "checksum": "7ff1d195ebeba6346fc399db2cf98bdb",
+      "homepage": "https://github.com/List-KR/List-KR",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 3879
+    },
+    {
+      "filterId": 18,
+      "name": "ABPVN List",
+      "description": "Removes ads from Vietnamese websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/18.txt",
+      "version": "1.0.3.50",
+      "timeUpdated": "2026-11-23T08:00:45.112Z",
+      "groupId": 4,
+      "tags": [
+        23
+      ],
+      "checksum": "cbd182372cf53c4f9b4ae85280181b47",
+      "homepage": "https://abpvn.com/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1191
+    },
+    {
+      "filterId": 19,
+      "name": "German filter",
+      "description": "Removes ads from German websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/19.txt",
+      "version": "1.0.2.20",
+      "timeUpdated": "2026-11-20T20:00:41.917Z",
+      "groupId": 4,
+      "tags": [
+        22
+      ],
+      "checksum": "db990e66b55e1518923dde5e581985fc",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 11796
+    },
+    {
+      "filterId": 20,
+      "name": "Common Social Trackers",
+      "description": "Hide and block social content, social widgets, social scripts and social icons.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/20.txt",
+      "version": "1.0.6.91",
+      "timeUpdated": "2026-11-23T08:00:48.793Z",
+      "groupId": 2,
+      "tags": [
+        3
+      ],
+      "checksum": "b0c0272620424eb8b9c15f17407cf7ac",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 16630
+    },
+    {
+      "filterId": 21,
+      "name": "Adblock Warning Removal List",
+      "description": "Removes anti-adblock warnings and adblock detection scripts.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/21.txt",
+      "version": "1.0.11.36",
+      "timeUpdated": "2026-11-23T08:00:48.930Z",
+      "groupId": 5,
+      "tags": [
+        2,
+        3
+      ],
+      "checksum": "d97a83c4535a60f0c614f38329cb5630",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 3,
+      "rulesCount": 2974
+    },
+    {
+      "filterId": 22,
+      "name": "Japanese filter",
+      "description": "Removes ads from Japanese websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/22.txt",
+      "version": "1.0.3.53",
+      "timeUpdated": "2026-11-23T08:00:50.709Z",
+      "groupId": 4,
+      "tags": [
+        24
+      ],
+      "checksum": "e8f7e4255b4fcfa1069247c3d8f7bba2",
+      "homepage": "https://fanboy.co.nz/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 12331
+    },
+    {
+      "filterId": 23,
+      "name": "Popups",
+      "description": "Blocks pop-up notifications, widgets, and other pop-up elements on web pages.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/23.txt",
+      "version": "1.0.12.8",
+      "timeUpdated": "2026-11-23T09:01:11.038Z",
+      "groupId": 5,
+      "tags": [
+        2,
+        3
+      ],
+      "checksum": "cf8d620c791cfc59cc903c1ddd9afdc7",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 22919
+    },
+    {
+      "filterId": 24,
+      "name": "Other Annoyances",
+      "description": "Blocks miscellaneous page annoyances not covered by other Annoyance filters.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/24.txt",
+      "version": "1.0.5.66",
+      "timeUpdated": "2026-11-23T09:01:12.104Z",
+      "groupId": 5,
+      "tags": [
+        3
+      ],
+      "checksum": "ceee4d84d6ca97337ae4d6df2af6e367",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "expires": 864000,
+      "displayNumber": 6,
+      "rulesCount": 8656
+    },
+    {
+      "filterId": 25,
+      "name": "Finnish List",
+      "description": "Removes ads from Finnish websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/25.txt",
+      "version": "1.0.0.98",
+      "timeUpdated": "2026-11-22T20:00:54.824Z",
+      "groupId": 4,
+      "tags": [
+        25
+      ],
+      "checksum": "8fa65f30cc1c0e3cc5f7438a463657b2",
+      "homepage": "https://github.com/finnish-easylist-addition/finnish-easylist-addition",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1206
+    },
+    {
+      "filterId": 26,
+      "name": "Hungarian List",
+      "description": "Removes ads from Hungarian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/26.txt",
+      "version": "1.0.0.40",
+      "timeUpdated": "2026-10-25T08:00:50.428Z",
+      "groupId": 4,
+      "tags": [
+        26
+      ],
+      "checksum": "a629384aaa11622314a83478f652621a",
+      "homepage": "https://hufilter.hu/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1997
+    },
+    {
+      "filterId": 27,
+      "name": "French List",
+      "description": "Removes ads from French websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/27.txt",
+      "version": "1.0.1.41",
+      "timeUpdated": "2026-11-22T16:01:12.351Z",
+      "groupId": 4,
+      "tags": [
+        27
+      ],
+      "checksum": "5a397cb0fbbe1bdb112375202e79a277",
+      "homepage": "https://easylist.to/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 16215
+    },
+    {
+      "filterId": 28,
+      "name": "Cookie Notices",
+      "description": "Blocks cookie consent dialogs and cookie notice banners.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/28.txt",
+      "version": "1.0.12.48",
+      "timeUpdated": "2026-11-23T09:01:14.057Z",
+      "groupId": 5,
+      "tags": [
+        3
+      ],
+      "checksum": "38f7a241f439e3cbe8087cb4deb262b3",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "expires": 864000,
+      "displayNumber": 5,
+      "rulesCount": 22371
+    },
+    {
+      "filterId": 29,
+      "name": "Dandelion Sprout's Annoyances List",
+      "description": "Blocks various page annoyances not covered by other lists.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/29.txt",
+      "version": "1.0.1.40",
+      "timeUpdated": "2026-11-21T16:01:18.317Z",
+      "groupId": 5,
+      "tags": [
+        3
+      ],
+      "checksum": "90713c31295622677103d56663d80eaf",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "expires": 864000,
+      "displayNumber": 6,
+      "rulesCount": 18914
+    },
+    {
+      "filterId": 30,
+      "name": "URL Tracking filter",
+      "description": "Strips tracking parameters from URLs to enhance privacy.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/30.txt",
+      "version": "1.0.1.42",
+      "timeUpdated": "2026-11-18T11:01:34.084Z",
+      "groupId": 2,
+      "tags": [
+        3
+      ],
+      "checksum": "7dfc7d86bdfd3e453b67d3143526b43b",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "expires": 864000,
+      "displayNumber": 3,
+      "rulesCount": 2790
+    },
+    {
+      "filterId": 31,
+      "name": "Online Malicious URL Blocklist",
+      "description": "Blocks known malicious URLs sourced from URLhaus threat intelligence.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/31.txt",
+      "version": "1.0.2.18",
+      "timeUpdated": "2026-10-14T04:01:20.235Z",
+      "groupId": 3,
+      "tags": [
+        3
+      ],
+      "checksum": "2c5d2ed1431887452a97fca3e2de803d",
+      "homepage": "https://gitlab.com/malware-filter/urlhaus-filter",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 24524
+    },
+    {
+      "filterId": 32,
+      "name": "Dandelion Sprout's Anti-Malware List",
+      "description": "Blocks malware, phishing, and scam domains.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/32.txt",
+      "version": "1.0.0.14",
+      "timeUpdated": "2026-11-21T16:01:20.550Z",
+      "groupId": 3,
+      "tags": [
+        3
+      ],
+      "checksum": "103a6181419efaba20f79931774865b0",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "expires": 864000,
+      "displayNumber": 3,
+      "rulesCount": 13228
+    },
+    {
+      "filterId": 33,
+      "name": "AdBlockID",
+      "description": "Removes ads from Indonesian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/33.txt",
+      "version": "1.0.2.12",
+      "timeUpdated": "2026-11-22T16:01:21.614Z",
+      "groupId": 4,
+      "tags": [
+        28
+      ],
+      "checksum": "a603b81e238c587e330c1ac79319188a",
+      "homepage": "https://github.com/realodix/AdBlockID",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 7014
+    },
+    {
+      "filterId": 34,
+      "name": "Liste AR",
+      "description": "Removes ads from Arabic websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/34.txt",
+      "version": "1.0.11.29",
+      "timeUpdated": "2026-11-23T08:01:03.396Z",
+      "groupId": 4,
+      "tags": [
+        30
+      ],
+      "checksum": "8fa12d87f3d844d3e874cea3906aae0f",
+      "homepage": "https://github.com/easylist/listear",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1602
+    },
+    {
+      "filterId": 35,
+      "name": "EasyList Hebrew",
+      "description": "Removes ads from Hebrew websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/35.txt",
+      "version": "1.0.0.46",
+      "timeUpdated": "2026-11-22T20:01:02.851Z",
+      "groupId": 4,
+      "tags": [
+        31
+      ],
+      "checksum": "4a1417f42230085631abdd517942cc54",
+      "homepage": "https://github.com/easylist/EasyListHebrew",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1561
+    },
+    {
+      "filterId": 36,
+      "name": "EasyList Lithuania",
+      "description": "Removes ads from Lithuanian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/36.txt",
+      "version": "1.0.0.2",
+      "timeUpdated": "2026-10-08T20:01:15.539Z",
+      "groupId": 4,
+      "tags": [
+        32
+      ],
+      "checksum": "445615add00a2c93c183447195b4a6b0",
+      "homepage": "https://github.com/EasyList-Lithuania/easylist_lithuania",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1170
+    },
+    {
+      "filterId": 37,
+      "name": "EasyList Thailand",
+      "description": "Removes ads from Thai websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/37.txt",
+      "version": "1.0.0.5",
+      "timeUpdated": "2026-10-19T20:00:57.837Z",
+      "groupId": 4,
+      "tags": [
+        33
+      ],
+      "checksum": "15fd46e7cea8e0984ce331d18d764b21",
+      "homepage": "https://github.com/easylist-thailand/easylist-thailand",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 1386
+    },
+    {
+      "filterId": 38,
+      "name": "Ukrainian filter",
+      "description": "Removes ads from Ukrainian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/38.txt",
+      "version": "1.0.1.18",
+      "timeUpdated": "2026-11-18T16:01:27.387Z",
+      "groupId": 4,
+      "tags": [
+        34
+      ],
+      "checksum": "6124d494e8b8effef80cdf46a031e29c",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 5552
+    },
+    {
+      "filterId": 39,
+      "name": "ROList",
+      "description": "Removes ads from Romanian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/39.txt",
+      "version": "1.0.0.4",
+      "timeUpdated": "2026-06-06T00:01:09.089Z",
+      "groupId": 4,
+      "tags": [
+        35
+      ],
+      "checksum": "ed12d9c653f88ee55f1f76ccefac32e6",
+      "homepage": "https://zoso.ro/rolist/",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 581
+    },
+    {
+      "filterId": 40,
+      "name": "Dandelion Sprout's Nordic Filters",
+      "description": "Removes ads from Norwegian, Danish, Icelandic, and Faroese websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/40.txt",
+      "version": "1.0.0.9",
+      "timeUpdated": "2026-10-19T16:01:21.950Z",
+      "groupId": 4,
+      "tags": [
+        36
+      ],
+      "checksum": "ba3404b5df19d94f1fd8fb4bd1a8e94a",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 2980
+    },
+    {
+      "filterId": 41,
+      "name": "IndianList",
+      "description": "Removes ads from Hindi websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/41.txt",
+      "version": "1.0.11.28",
+      "timeUpdated": "2026-11-23T08:01:05.579Z",
+      "groupId": 4,
+      "tags": [
+        37
+      ],
+      "checksum": "b10fdce537365b110789270e61020767",
+      "homepage": "https://github.com/nicepersonality/IndianList",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 10682
+    },
+    {
+      "filterId": 42,
+      "name": "Dandelion Sprout's Serbo-Croatian List",
+      "description": "Removes ads from Serbian, Croatian, Bosnian, and Montenegrin websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/42.txt",
+      "version": "1.0.0.12",
+      "timeUpdated": "2026-10-09T20:01:21.718Z",
+      "groupId": 4,
+      "tags": [
+        38
+      ],
+      "checksum": "22c12e8ef52479ac9a5778181edda341",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 436
+    },
+    {
+      "filterId": 43,
+      "name": "Macedonian filter",
+      "description": "Removes ads from Macedonian websites.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/43.txt",
+      "version": "1.0.0.3",
+      "timeUpdated": "2026-09-19T16:01:18.416Z",
+      "groupId": 4,
+      "tags": [
+        39
+      ],
+      "checksum": "985272d88c9ec1fab2f97a1bd4b3ea62",
+      "homepage": "https://github.com/DeepSpaceHarbor/Macedonian-adBlock-Filters",
+      "expires": 864000,
+      "displayNumber": 2,
+      "rulesCount": 805
+    },
+    {
+      "filterId": 900,
+      "name": "Test Filter",
+      "description": "Development test filter for patch update testing.",
+      "subscriptionUrl": "https://filters2.adavoid.org/firefox/filters/900.txt",
+      "version": "1.0.0.8",
+      "timeUpdated": "2026-11-19T21:33:00.862Z",
+      "groupId": 1,
+      "tags": [
+        2,
+        3,
+        29
+      ],
+      "checksum": "cd36644a3a5d05a2d91951bab2b9290f",
+      "homepage": "https://adblockultimate.net/filters",
+      "expires": 864000,
+      "displayNumber": 99,
+      "rulesCount": 2
+    }
+  ]
+}

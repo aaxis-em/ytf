@@ -1,0 +1,522 @@
+{
+    "assistant_select_element": {
+        "message": "Markeringsfunktion"
+    },
+    "assistant_select_element_ext": {
+        "message": "Klik på valgfrit element på siden eller "
+    },
+    "assistant_select_element_cancel": {
+        "message": "annuller markeringsfunktion"
+    },
+    "assistant_block_element": {
+        "message": "Blokér element"
+    },
+    "assistant_block_element_explain": {
+        "message": "Opsætning af blokeringsregel for element"
+    },
+    "assistant_extended_settings": {
+        "message": "Avancerede indstillinger..."
+    },
+    "assistant_slider_explain": {
+        "message": "Juster skyderen for at ændre rammens størrelse"
+    },
+    "assistant_apply_rule_to_all_sites": {
+        "message": "Brug denne regel på alle hjemmesider"
+    },
+    "assistant_block_by_reference": {
+        "message": "Blokér element gennem URL"
+    },
+    "assistant_block_similar": {
+        "message": "Bloker lignende elementer"
+    },
+    "assistant_block": {
+        "message": "Blokér"
+    },
+    "assistant_another_element": {
+        "message": "Vælg et andet element"
+    },
+    "assistant_preview_start": {
+        "message": "Forhåndsvisning"
+    },
+    "assistant_preview_end": {
+        "message": "Aflslut forhåndsvisning"
+    },
+    "name": {
+        "message": "AdBlocker Ultimate"
+    },
+    "options_allowlist": {
+        "message": "Accepterede reklamer"
+    },
+    "options_custom_rules_export": {
+        "message": "Eksportér"
+    },
+    "options_custom_rules_import": {
+        "message": "Importér"
+    },
+    "toast_filters_update_not_found": {
+        "message": "Ingen opdateringer fundet"
+    },
+    "toast_filters_update_error": {
+        "message": "Det lykkedes ikke at hente opdateringer. Prøv igen senere."
+    },
+    "page_blocked_go_back": {
+        "message": "Gå tilbage"
+    },
+    "page_blocked_heading": {
+        "message": "Denne side er blevet blokeret"
+    },
+    "page_blocked_note": {
+        "message": "Midlertidig adgang vil blive givet."
+    },
+    "page_blocked_proceed": {
+        "message": "Fortsæt alligevel"
+    },
+    "page_blocked_reason": {
+        "message": "Blokeret af filterregel:"
+    },
+    "page_blocked_title": {
+        "message": "Side blokeret"
+    },
+    "popup_tab_blocked": {
+        "message": "Blokerede: $1"
+    },
+    "popup_tab_blocked_all": {
+        "message": "I alt: $1"
+    },
+    "context_block_site_ads": {
+        "message": "Blokér reklame på denne hjemmeside..."
+    },
+    "context_complaint_site": {
+        "message": "Klag over hjemmesiden..."
+    },
+    "context_site_filtering_disabled": {
+        "message": "AdBlocker Ultimate kan ikke køre på dette domæne"
+    },
+    "context_site_filtering_on": {
+        "message": "Aktiverer filtrering på denne hjemmeside"
+    },
+    "context_site_filtering_off": {
+        "message": "Deaktiver filtrering på denne hjemmeside"
+    },
+    "context_update_filters": {
+        "message": "Tjek filtre for opdateringer"
+    },
+    "options_limits_exceeded_warning": {
+        "message": "Nogle filtre kunne ikke aktiveres, fordi browserens grænser blev overskredet"
+    },
+    "options_limits_view_details": {
+        "message": "Se detaljer"
+    },
+    "popup_limits_warning": {
+        "message": "Nogle filtre blev deaktiveret, fordi browserens grænser blev overskredet"
+    },
+    "options_limits_bar_warning": {
+        "message": "Nogle filtre blev deaktiveret, fordi din browser har nået sine regelgrænser. <limits-link>Se hvad der er påvirket</limits-link> eller <upgrade-link>få ubegrænset beskyttelse</upgrade-link>."
+    },
+    "toast_filter_enabled_title": {
+        "message": "Filtre aktiveret automatisk"
+    },
+    "options_number_icon_title": {
+        "message": "Vis antal i ikon"
+    },
+    "options_page_title": {
+        "message": "Instillinger"
+    },
+    "browser_action_popup_block_element": {
+        "message": "Blokér element"
+    },
+    "options_general": {
+        "message": "Generelt"
+    },
+    "options_menu": {
+        "message": "Menu"
+    },
+    "description": {
+        "message": "Det ultimative adblock-værktøj. Bloker annoncer på YouTube, Facebook og alle andre websteder gratis!"
+    },
+    "rate_us_button": {
+        "message": "Bedøm os"
+    },
+    "rate_us_hooray": {
+        "message": "Hurra!"
+    },
+    "rate_us_adfree_browsing_achieved": {
+        "message": "Annoncefri browsing opnået!"
+    },
+    "follow_us": {
+        "message": "Følg os på"
+    },
+    "contact_us": {
+        "message": "Kontakt os"
+    },
+    "report_bug": {
+        "message": "Rapportér en fejl"
+    },
+    "privacy_policy": {
+        "message": "Privatlivspolitik"
+    },
+    "official_website": {
+        "message": "Officiel hjemmeside"
+    },
+    "all_rights_reserved": {
+        "message": "Alle rettigheder forbeholdes"
+    },
+    "version": {
+        "message": "Version"
+    },
+    "options_about_heading": {
+        "message": "Og alle irriterende annoncer er væk!"
+    },
+    "options_allowlist_desc": {
+        "message": "Annoncer på de hjemmesider, der er tilføjet til denne Whitelist, vil ikke blive blokeret."
+    },
+    "options_err_no_txt_file": {
+        "message": "Kun .txt-filer er tilladt!"
+    },
+    "options_err": {
+        "message": "Noget gik galt!"
+    },
+    "options_custom_rules": {
+        "message": "Brugerdefinerede regler"
+    },
+    "options_do_you_like_abu": {
+        "message": "Kan du lide AdBlocker Ultimate?"
+    },
+    "options_desktop_callout": {
+        "message": "Vores desktop-app har flere funktioner end browserudvidelsen. Se hvad du går glip af."
+    },
+    "options_android_callout": {
+        "message": "Vores Android-app har flere funktioner end browserudvidelsen. Se hvad du går glip af."
+    },
+    "options_desktop_upgrade": {
+        "message": "Sammenlign"
+    },
+    "options_android_upgrade": {
+        "message": "Hent appen"
+    },
+    "options_editor_desc": {
+        "message": "I denne liste kan du tilføje dine egne brugerdefinerede regler. Opret dine egne annoncefiltre og tilføj dem her."
+    },
+    "options_number_icon_desc": {
+        "message": "Antallet af blokerede annoncer på hver side vises i udvidelsesikonet."
+    },
+    "options_auto_activate_lang_filters_title": {
+        "message": "Aktivér sprogfiltre automatisk"
+    },
+    "options_auto_activate_lang_filters_desc": {
+        "message": "Efter at have åbnet nogle sider på et sprog, vil filtre for dette sprog automatisk blive tilføjet og aktiveret."
+    },
+    "options_about": {
+        "message": "Om"
+    },
+    "options_filters_update_success": {
+        "message": "Opdaterede $count$ filtre",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_success_single": {
+        "message": "Opdaterede $count$ filter",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_uptodate": {
+        "message": "Alle filtre er opdaterede"
+    },
+    "options_filters_update_error": {
+        "message": "Kunne ikke opdatere filtre. Prøv igen."
+    },
+    "options_filters": {
+        "message": "Filtre"
+    },
+    "options_filters_enabled": {
+        "message": "Aktiveret:"
+    },
+    "options_no_filters_enabled": {
+        "message": "Ingen filtre aktiveret"
+    },
+    "options_filter_categories": {
+        "message": "Kategorier"
+    },
+    "options_search_results": {
+        "message": "Resultater"
+    },
+    "options_filter_status_all": {
+        "message": "Alle"
+    },
+    "options_filter_status_enabled": {
+        "message": "Aktiveret"
+    },
+    "options_filter_status_disabled": {
+        "message": "Deaktiveret"
+    },
+    "options_search": {
+        "message": "Søg"
+    },
+    "options_confirm_filter_delete": {
+        "message": "Er du sikker på, at du vil slette dette filter?"
+    },
+    "options_submit": {
+        "message": "Indsend"
+    },
+    "options_enter_url_or_path": {
+        "message": "Indtast en gyldig URL eller filsti"
+    },
+    "options_new_filter": {
+        "message": "Nyt filter"
+    },
+    "options_add_custom_filter": {
+        "message": "Tilføj brugerdefineret filter"
+    },
+    "options_rate_us": {
+        "message": "Bedøm os"
+    },
+    "options_enable_context_menu_title": {
+        "message": "Aktivér kontekstmenu"
+    },
+    "options_enable_context_menu_desc": {
+        "message": "Aktiverer en menu med handlinger, når du højreklikker på en webside."
+    },
+    "options_theme_title": {
+        "message": "Tema"
+    },
+    "options_theme_desc": {
+        "message": "Vælg farveskema for indstillingssiden."
+    },
+    "options_theme_system": {
+        "message": "System"
+    },
+    "options_theme_light": {
+        "message": "Lys"
+    },
+    "options_theme_dark": {
+        "message": "Mørk"
+    },
+    "popup_settings": {
+        "message": "Indstillinger"
+    },
+    "popup_get_abu_desktop": {
+        "message": "Få AdBlocker Ultimate til $platform$",
+        "placeholders": {
+            "platform": {
+                "content": "$1"
+            }
+        }
+    },
+    "popup_mobile_apps_title": {
+        "message": "Bloker annoncer på mobilen"
+    },
+    "popup_abu_for_android": {
+        "message": "AdBlocker Ultimate til Android"
+    },
+    "popup_abu_for_ios": {
+        "message": "AdBlocker Ultimate til iOS"
+    },
+    "popup_secure_page": {
+        "message": "Sikker side"
+    },
+    "popup_protection_enabled": {
+        "message": "Beskyttelse: Aktiveret"
+    },
+    "popup_protection_disabled": {
+        "message": "Beskyttelse: Deaktiveret"
+    },
+    "options_want_abu_in_lang": {
+        "message": "Vil du have AdBlocker Ultimate på dit sprog?"
+    },
+    "options_help_translate": {
+        "message": "Hjælp os med oversættelsen!"
+    },
+    "popup_enabled_on_site": {
+        "message": "Aktiveret på dette site"
+    },
+    "filter_group_custom_filters": {
+        "message": "Brugerdefinerede filtre"
+    },
+    "desktop_app_is_running": {
+        "message": "Desktop-app kører"
+    },
+    "desktop_app_info": {
+        "message": "AdBlocking is handled by Adblocker Ultimate for Windows. However, you can still use this menu to manage your whitelist or to manually block certain ads."
+    },
+    "close": {
+        "message": "Luk"
+    },
+    "yes": {
+        "message": "Ja"
+    },
+    "no": {
+        "message": "Nej"
+    },
+    "rate_us_send_feedback": {
+        "message": "Send feedback"
+    },
+    "rate_us_email": {
+        "message": "E-mail"
+    },
+    "rate_us_tell_how_to_improve": {
+        "message": "Fortæl os gerne, hvordan vi kan blive bedre"
+    },
+    "rate_us_prompt": {
+        "message": "Kan du lide at blokere annoncer? Hjælp andre med at finde os."
+    },
+    "rate_us_message": {
+        "message": "Besked"
+    },
+    "rate_us_thank_you": {
+        "message": "Tak!"
+    },
+    "rate_us_no_thanks": {
+        "message": "Nej tak"
+    },
+    "options_built_in_rules_limit": {
+        "message": "Antal filterregler: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filter_update_date": {
+        "message": "Sidste opdatering: $date$",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            }
+        }
+    },
+    "filter_auto_enabled_desc": {
+        "message": "\"$filter$\" er nu aktiveret",
+        "placeholders": {
+            "filter": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_custom_filters_user_scripts_required": {
+        "message": "Brugerdefinerede filtre med scriptlet- og JavaScript-regler kræver, at User Scripts API-tilladelsen er aktiveret. Dette giver udvidelsen mulighed for at køre scripts fra brugerdefinerede filterabonnementer."
+    },
+    "options_enable_developer_mode": {
+        "message": "For at aktivere brugerdefinerede filtre skal du aktivere <setting-name>Udviklertilstand</setting-name> i Chromes udvidelsesindstillinger. <learn-link>Læs mere</learn-link>"
+    },
+    "options_allow_user_scripts": {
+        "message": "For at aktivere brugerdefinerede filtre skal du aktivere <setting-name>Tillad bruger scripts</setting-name> på udvidelsens detaljeside. <learn-link>Læs mere</learn-link>"
+    },
+    "options_open_extension_details": {
+        "message": "Åbn udvidelsesdetaljer"
+    },
+    "options_limits": {
+        "message": "Grænser"
+    },
+    "options_limits_intro": {
+        "message": "begrænser hvor mange filtre og regler der kan være aktive på én gang. Grænserne deles mellem alle dine browserudvidelser."
+    },
+    "options_limits_subscriptions_heading": {
+        "message": "Indbyggede filtre"
+    },
+    "options_limits_subscriptions_desc": {
+        "message": "Indbyggede filtre bruger browserens statiske regelsæt og statiske regelkvoter."
+    },
+    "options_limits_enabled_lists": {
+        "message": "Aktiverede filtre"
+    },
+    "options_limits_static_rules": {
+        "message": "Statiske regler"
+    },
+    "options_limits_static_regex": {
+        "message": "Statiske regex-regler"
+    },
+    "options_limits_your_rules_heading": {
+        "message": "Dine regler"
+    },
+    "options_limits_your_rules_desc": {
+        "message": "Brugerdefinerede regler og whitelist-indgange deler browserens dynamiske regelkvoter."
+    },
+    "options_limits_dynamic_rules": {
+        "message": "Dynamiske regler"
+    },
+    "options_limits_dynamic_unsafe": {
+        "message": "Usikre dynamiske regler"
+    },
+    "options_limits_dynamic_regex": {
+        "message": "Dynamiske regex-regler"
+    },
+    "options_limits_usage": {
+        "message": "$current$ af $maximum$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "maximum": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_related": {
+        "message": "Relaterede indstillinger"
+    },
+    "options_limits_callout_title": {
+        "message": "Nogle filtre blev deaktiveret"
+    },
+    "options_limits_callout_body": {
+        "message": "Kun <text-strong>$active$ af dine $expected$</text-strong> filtre kører – din browser er løbet tør for plads til filtreringsregler. <text-strong>Vores desktop-app har ingen grænser for regler</text-strong> og blokerer annoncer og trackere på hele din enhed. Hvis du vil fortsætte med at bruge browserudvidelsen, skal du frigøre plads ved at slå andre udvidelser fra eller deaktivere filtre med lav prioritet.",
+        "placeholders": {
+            "active": {
+                "content": "$1"
+            },
+            "expected": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_callout_body_generic": {
+        "message": "Din browser er løbet tør for plads til filtreringsregler, så nogle filtre er blevet slået fra. <text-strong>Vores desktop-app har ingen grænser for regler</text-strong> og blokerer annoncer og trackere på hele din enhed. Hvis du vil fortsætte med at bruge browserudvidelsen, skal du frigøre plads ved at slå andre udvidelser fra eller deaktivere filtre med lav prioritet."
+    },
+    "options_limits_promo_title": {
+        "message": "Få filtrering uden begrænsninger"
+    },
+    "options_limits_promo_body": {
+        "message": "Regelgrænser deles med dine andre udvidelser. Hvis du overskrider dem, bliver nogle filtre midlertidigt deaktiveret. <text-strong>Vores desktop-app har ingen grænser for regler</text-strong> og blokerer annoncer og trackere på hele din enhed. For at holde dig inden for browserens grænser, bør du minimere antallet af andre udvidelser og undgå filtre med lav prioritet."
+    },
+    "options_limits_disabled_filters": {
+        "message": "Midlertidigt deaktiveret"
+    },
+    "options_limits_none": {
+        "message": "Ingen"
+    },
+    "toast_filters_update_title_error": {
+        "message": "Kunne ikke tjekke for opdateringer"
+    },
+    "toast_filters_update_filters": {
+        "message": "filtre er blevet opdateret"
+    },
+    "toast_filters_update_filter": {
+        "message": "filter er blevet opdateret"
+    },
+    "options_limits_reenable": {
+        "message": "Genaktiver"
+    },
+    "options_limits_reenable_failed": {
+        "message": "Ikke nok ledig kvote. Slå andre udvidelser eller ubrugte filtre fra, og prøv igen"
+    },
+    "options_limits_reenable_success": {
+        "message": "Filtre blev genaktiveret"
+    },
+    "options_limits_active_filters": {
+        "message": "Aktive lige nu"
+    },
+    "options_limits_get_desktop": {
+        "message": "Få desktop-app"
+    },
+    "options_limits_warning": {
+        "message": "Nogle filtre blev deaktiveret på grund af browserbegrænsninger."
+    },
+    "options_limits_dismiss": {
+        "message": "Afvis"
+    }
+}

@@ -1,0 +1,522 @@
+{
+    "assistant_select_element": {
+        "message": "Избери елемент"
+    },
+    "assistant_select_element_ext": {
+        "message": "Изберете елемент от страницата или "
+    },
+    "assistant_select_element_cancel": {
+        "message": "Откажи"
+    },
+    "assistant_block_element": {
+        "message": "Блокиране на елемент"
+    },
+    "assistant_block_element_explain": {
+        "message": "Създаване на правило за блокиране на елемент"
+    },
+    "assistant_extended_settings": {
+        "message": "Разширени настройки..."
+    },
+    "assistant_slider_explain": {
+        "message": "Регулирайте плъзгача, за да промените размера на рамката"
+    },
+    "assistant_apply_rule_to_all_sites": {
+        "message": "Приложи това правило за всички уеб сайтове"
+    },
+    "assistant_block_by_reference": {
+        "message": "Блокиране на елемент по адрес"
+    },
+    "assistant_block_similar": {
+        "message": "Блокиране на подобни елементи"
+    },
+    "assistant_block": {
+        "message": "Блокирай"
+    },
+    "assistant_another_element": {
+        "message": "Избиране на друг елемент"
+    },
+    "assistant_preview_start": {
+        "message": "Преглед"
+    },
+    "assistant_preview_end": {
+        "message": "Откажи"
+    },
+    "name": {
+        "message": "AdBlocker Ultimate"
+    },
+    "options_allowlist": {
+        "message": "Позволен списък"
+    },
+    "options_custom_rules_export": {
+        "message": "Експортиране"
+    },
+    "options_custom_rules_import": {
+        "message": "Импортиране"
+    },
+    "toast_filters_update_not_found": {
+        "message": "Няма намерени обновления"
+    },
+    "toast_filters_update_error": {
+        "message": "Неуспешно обновяване. Моля, опитайте отново по късно."
+    },
+    "page_blocked_go_back": {
+        "message": "Назад"
+    },
+    "page_blocked_heading": {
+        "message": "Тази страница е блокирана"
+    },
+    "page_blocked_note": {
+        "message": "Ще бъде предоставен временен достъп."
+    },
+    "page_blocked_proceed": {
+        "message": "Продължи въпреки това"
+    },
+    "page_blocked_reason": {
+        "message": "Блокирано от филтърна правило:"
+    },
+    "page_blocked_title": {
+        "message": "Страницата е блокирана"
+    },
+    "popup_tab_blocked": {
+        "message": "Блокирани: $1"
+    },
+    "popup_tab_blocked_all": {
+        "message": "Общо: $1"
+    },
+    "context_block_site_ads": {
+        "message": "Блокирай реклама на този сайт..."
+    },
+    "context_complaint_site": {
+        "message": "Подай оплакване за този сайт..."
+    },
+    "context_site_filtering_disabled": {
+        "message": "AdBlocker Ultimate не работи на този домейн"
+    },
+    "context_site_filtering_on": {
+        "message": "Включете филтрирането за този сайт"
+    },
+    "context_site_filtering_off": {
+        "message": " Изключете филтрирането за този сайт "
+    },
+    "context_update_filters": {
+        "message": "Проверка за обновления на филтри"
+    },
+    "options_limits_exceeded_warning": {
+        "message": "Някои филтри не можаха да бъдат активирани, защото бяха надвишени ограниченията на браузъра"
+    },
+    "options_limits_view_details": {
+        "message": "Виж подробности"
+    },
+    "popup_limits_warning": {
+        "message": "Някои филтри бяха деактивирани, защото бяха надвишени ограниченията на браузъра"
+    },
+    "options_limits_bar_warning": {
+        "message": "Някои филтри бяха деактивирани, защото браузърът достигна лимита за правила. <limits-link>Вижте какво е засегнато</limits-link> или <upgrade-link>получете неограничена защита</upgrade-link>."
+    },
+    "toast_filter_enabled_title": {
+        "message": "Автоматично активиране на филтри"
+    },
+    "options_number_icon_title": {
+        "message": "Брой блокирани реклами"
+    },
+    "options_page_title": {
+        "message": "Настройки"
+    },
+    "browser_action_popup_block_element": {
+        "message": "Блокирай елемент"
+    },
+    "options_general": {
+        "message": "Общи"
+    },
+    "options_menu": {
+        "message": "Меню"
+    },
+    "description": {
+        "message": "Най-добрият инструмент за блокиране на реклами. Блокирайте реклами в YouTube, Facebook и всички други уебсайтове безплатно!"
+    },
+    "rate_us_button": {
+        "message": "Оценете ни"
+    },
+    "rate_us_hooray": {
+        "message": "Ура!"
+    },
+    "rate_us_adfree_browsing_achieved": {
+        "message": "Сърфирането без реклами е постигнато!"
+    },
+    "follow_us": {
+        "message": "Последвайте ни в"
+    },
+    "contact_us": {
+        "message": "Свържете се с нас"
+    },
+    "report_bug": {
+        "message": "Докладвайте за неизправност"
+    },
+    "privacy_policy": {
+        "message": "Политика за поверителност"
+    },
+    "official_website": {
+        "message": "Официален уебсайт"
+    },
+    "all_rights_reserved": {
+        "message": "Всички права запазени"
+    },
+    "version": {
+        "message": "Версия"
+    },
+    "options_about_heading": {
+        "message": "И всички реклами ги няма!"
+    },
+    "options_allowlist_desc": {
+        "message": "Рекламите на сайтът добавени в разрешения списък няма да бъдат блокирани."
+    },
+    "options_err_no_txt_file": {
+        "message": "Позволение са само .txt файлове!"
+    },
+    "options_err": {
+        "message": "Нещо се обърка!"
+    },
+    "options_custom_rules": {
+        "message": "Персонализирани правила"
+    },
+    "options_do_you_like_abu": {
+        "message": "Харесвате ли AdBlocker Ultimate?"
+    },
+    "options_desktop_callout": {
+        "message": "Нашето десктоп приложение има повече функции от разширението за браузър. Вижте какво изпускате."
+    },
+    "options_android_callout": {
+        "message": "Нашето Android приложение има повече функции от разширението за браузър. Вижте какво изпускате."
+    },
+    "options_desktop_upgrade": {
+        "message": "Сравни"
+    },
+    "options_android_upgrade": {
+        "message": "Вземи приложението"
+    },
+    "options_editor_desc": {
+        "message": "В този списък можете да добавите Ваши персонализирани правила. Създайте Ваши собствени филтри за реклами и ги добавете тук."
+    },
+    "options_number_icon_desc": {
+        "message": "Броят на блокираните реклами на всяка страница ще се показват в иконата на разширението."
+    },
+    "options_auto_activate_lang_filters_title": {
+        "message": "Автоматично активирай филтрите специфични за езика"
+    },
+    "options_auto_activate_lang_filters_desc": {
+        "message": "След отварянето на няколко страници на определен език, филтрите за този език ще бъдат автоматично добавени и активирани."
+    },
+    "options_about": {
+        "message": "Относно"
+    },
+    "options_filters_update_success": {
+        "message": "Обновени $count$ филтъра",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_success_single": {
+        "message": "Обновен $count$ филтър",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_uptodate": {
+        "message": "Всички филтри са актуални"
+    },
+    "options_filters_update_error": {
+        "message": "Неуспешно обновяване на филтрите. Опитайте отново."
+    },
+    "options_filters": {
+        "message": "Филтри"
+    },
+    "options_filters_enabled": {
+        "message": "Включен:"
+    },
+    "options_no_filters_enabled": {
+        "message": "Никакви филтри не са включени"
+    },
+    "options_filter_categories": {
+        "message": "Категории"
+    },
+    "options_search_results": {
+        "message": "Резултати"
+    },
+    "options_filter_status_all": {
+        "message": "Всички"
+    },
+    "options_filter_status_enabled": {
+        "message": "Включен"
+    },
+    "options_filter_status_disabled": {
+        "message": "Деактивиран"
+    },
+    "options_search": {
+        "message": "Търси"
+    },
+    "options_confirm_filter_delete": {
+        "message": "Сигурни ли сте, че искате да изтриете този филтър?"
+    },
+    "options_submit": {
+        "message": "Изпрати"
+    },
+    "options_enter_url_or_path": {
+        "message": "Въведете валиден URL или път до файл"
+    },
+    "options_new_filter": {
+        "message": "Нов филтър"
+    },
+    "options_add_custom_filter": {
+        "message": "Добави персонализиран филтър"
+    },
+    "options_rate_us": {
+        "message": "Оценете ни"
+    },
+    "options_enable_context_menu_title": {
+        "message": "Активирай контекстното меню"
+    },
+    "options_enable_context_menu_desc": {
+        "message": "Активира меню с действия, достъпни при десен клик върху уеб страница."
+    },
+    "options_theme_title": {
+        "message": "Тема"
+    },
+    "options_theme_desc": {
+        "message": "Изберете цветова схема за страницата с настройки."
+    },
+    "options_theme_system": {
+        "message": "Системна"
+    },
+    "options_theme_light": {
+        "message": "Светла"
+    },
+    "options_theme_dark": {
+        "message": "Тъмна"
+    },
+    "popup_settings": {
+        "message": "Настройки"
+    },
+    "popup_get_abu_desktop": {
+        "message": "AdBlocker Ultimate за $platform$",
+        "placeholders": {
+            "platform": {
+                "content": "$1"
+            }
+        }
+    },
+    "popup_mobile_apps_title": {
+        "message": "Блокирай реклами в телефона"
+    },
+    "popup_abu_for_android": {
+        "message": "AdBlocker Ultimate за Android"
+    },
+    "popup_abu_for_ios": {
+        "message": "AdBlocker Ultimate за iOS"
+    },
+    "popup_secure_page": {
+        "message": "Безопасна страница"
+    },
+    "popup_protection_enabled": {
+        "message": "Защита: Включена"
+    },
+    "popup_protection_disabled": {
+        "message": "Защита: Изключена"
+    },
+    "options_want_abu_in_lang": {
+        "message": "Искате AdBlocker Ultimate на Вашия език?"
+    },
+    "options_help_translate": {
+        "message": "Помогнете ни с превода!"
+    },
+    "popup_enabled_on_site": {
+        "message": "Включен за този сайт"
+    },
+    "filter_group_custom_filters": {
+        "message": "Персонални филтри"
+    },
+    "desktop_app_is_running": {
+        "message": "Windows програмата работи"
+    },
+    "desktop_app_info": {
+        "message": "Блокирането на реклами се извършва от Adblocker Ultimate за Windows. Въпреки това все още можете да използвате това меню, за да управлявате Вашия списък с доверени сайтове и  ръчно да блокирате определени реклами."
+    },
+    "close": {
+        "message": "Затвори"
+    },
+    "yes": {
+        "message": "Да"
+    },
+    "no": {
+        "message": "Не"
+    },
+    "rate_us_send_feedback": {
+        "message": "Изпрати отзив"
+    },
+    "rate_us_email": {
+        "message": "Имейл"
+    },
+    "rate_us_tell_how_to_improve": {
+        "message": "Моля, кажете ни какво можем подобрим"
+    },
+    "rate_us_prompt": {
+        "message": "Харесва Ви да блокирате реклами? Помогнете на други да разберат за нас."
+    },
+    "rate_us_message": {
+        "message": "Съобщение"
+    },
+    "rate_us_thank_you": {
+        "message": "Благодарим!"
+    },
+    "rate_us_no_thanks": {
+        "message": "Не благодаря"
+    },
+    "options_built_in_rules_limit": {
+        "message": "Брой филтърни правила: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filter_update_date": {
+        "message": "Последна актуализация: $date$",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            }
+        }
+    },
+    "filter_auto_enabled_desc": {
+        "message": "\"$filter$\" вече е активиран",
+        "placeholders": {
+            "filter": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_custom_filters_user_scripts_required": {
+        "message": "Персонализираните филтри със scriptlet и JavaScript правила изискват разрешение за User Scripts API. Това позволява на разширението да изпълнява скриптове от персонализирани филтърни абонаменти."
+    },
+    "options_enable_developer_mode": {
+        "message": "За да активирате персонализирани филтри, трябва да включите <setting-name>Режим за разработчици</setting-name> в настройките на разширенията на Chrome. <learn-link>Научете повече</learn-link>"
+    },
+    "options_allow_user_scripts": {
+        "message": "За да активирате персонализирани филтри, трябва да включите <setting-name>Разреши потребителски скриптове</setting-name> в страницата с подробности за разширението. <learn-link>Научете повече</learn-link>"
+    },
+    "options_open_extension_details": {
+        "message": "Отвори подробности за разширението"
+    },
+    "options_limits": {
+        "message": "Ограничения"
+    },
+    "options_limits_intro": {
+        "message": "ограничава колко филтри и правила могат да бъдат активни едновременно. Ограниченията се споделят между всички разширения в браузъра."
+    },
+    "options_limits_subscriptions_heading": {
+        "message": "Вградени филтри"
+    },
+    "options_limits_subscriptions_desc": {
+        "message": "Вградените филтри използват статичния набор от правила и квотите за статични правила на браузъра."
+    },
+    "options_limits_enabled_lists": {
+        "message": "Активирани филтри"
+    },
+    "options_limits_static_rules": {
+        "message": "Статични правила"
+    },
+    "options_limits_static_regex": {
+        "message": "Статични regex правила"
+    },
+    "options_limits_your_rules_heading": {
+        "message": "Вашите правила"
+    },
+    "options_limits_your_rules_desc": {
+        "message": "Персонализираните правила и whitelist записите споделят динамичните квоти на браузъра."
+    },
+    "options_limits_dynamic_rules": {
+        "message": "Динамични правила"
+    },
+    "options_limits_dynamic_unsafe": {
+        "message": "Небезопасни динамични правила"
+    },
+    "options_limits_dynamic_regex": {
+        "message": "Динамични regex правила"
+    },
+    "options_limits_usage": {
+        "message": "$current$ от $maximum$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "maximum": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_related": {
+        "message": "Свързани настройки"
+    },
+    "options_limits_callout_title": {
+        "message": "Някои филтри бяха деактивирани"
+    },
+    "options_limits_callout_body": {
+        "message": "Само <text-strong>$active$ от $expected$</text-strong> филтри са активни – браузърът ви достигна лимита за правила за филтриране. <text-strong>Нашето десктоп приложение няма лимити</text-strong> и блокира реклами и тракери на цялото ви устройство. За да продължите да използвате разширението, освободете място като изключите други разширения или деактивирате филтри с нисък приоритет.",
+        "placeholders": {
+            "active": {
+                "content": "$1"
+            },
+            "expected": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_callout_body_generic": {
+        "message": "Браузърът ви достигна лимита за правила за филтриране и изключи някои филтри. <text-strong>Нашето десктоп приложение няма лимити</text-strong> и блокира реклами и тракери на цялото ви устройство. За да продължите да използвате разширението, освободете място като изключите други разширения или деактивирате филтри с нисък приоритет."
+    },
+    "options_limits_promo_title": {
+        "message": "Филтриране без ограничения"
+    },
+    "options_limits_promo_body": {
+        "message": "Лимитите за правила се споделят с другите ви разширения. Ако ги надвишите, някои филтри ще бъдат временно изключени. <text-strong>Нашето десктоп приложение няма лимити</text-strong> и блокира реклами и тракери на цялото ви устройство. За да останете в рамките на лимитите на браузъра, използвайте по-малко разширения и избягвайте филтри с нисък приоритет."
+    },
+    "options_limits_disabled_filters": {
+        "message": "Временно деактивирани"
+    },
+    "options_limits_none": {
+        "message": "Няма"
+    },
+    "toast_filters_update_title_error": {
+        "message": "Неуспешна проверка за обновления"
+    },
+    "toast_filters_update_filters": {
+        "message": "филтрите са обновени"
+    },
+    "toast_filters_update_filter": {
+        "message": "филтърът е обновен"
+    },
+    "options_limits_reenable": {
+        "message": "Активирай отново"
+    },
+    "options_limits_reenable_failed": {
+        "message": "Недостатъчна свободна квота. Изключете други разширения или неизползвани филтри и опитайте отново"
+    },
+    "options_limits_reenable_success": {
+        "message": "Филтрите бяха повторно активирани"
+    },
+    "options_limits_active_filters": {
+        "message": "В момента активни"
+    },
+    "options_limits_get_desktop": {
+        "message": "Вземете десктоп приложение"
+    },
+    "options_limits_warning": {
+        "message": "Някои филтри бяха деактивирани поради ограничения на браузъра."
+    },
+    "options_limits_dismiss": {
+        "message": "Затвори"
+    }
+}

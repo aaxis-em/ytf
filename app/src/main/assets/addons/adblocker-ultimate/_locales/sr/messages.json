@@ -1,0 +1,522 @@
+{
+    "assistant_select_element": {
+        "message": "Режим избора"
+    },
+    "assistant_select_element_ext": {
+        "message": "Кликните на било који део на страници или "
+    },
+    "assistant_select_element_cancel": {
+        "message": "откажите режим избора"
+    },
+    "assistant_block_element": {
+        "message": "Избришите део"
+    },
+    "assistant_block_element_explain": {
+        "message": "Подешавања правила за брисање делова сајтова"
+    },
+    "assistant_extended_settings": {
+        "message": "Напредна подешавања..."
+    },
+    "assistant_slider_explain": {
+        "message": "Podesite klizač da promenite veličinu okvira"
+    },
+    "assistant_apply_rule_to_all_sites": {
+        "message": "Примените ово правило на сваком сајту"
+    },
+    "assistant_block_by_reference": {
+        "message": "Брисање дела по урл адреси"
+    },
+    "assistant_block_similar": {
+        "message": "Брисање сличних делова"
+    },
+    "assistant_block": {
+        "message": "Блокирај"
+    },
+    "assistant_another_element": {
+        "message": "Изаберите други део"
+    },
+    "assistant_preview_start": {
+        "message": "Преглед"
+    },
+    "assistant_preview_end": {
+        "message": "Заврши преглед"
+    },
+    "name": {
+        "message": "AdBlocker Ultimate"
+    },
+    "options_allowlist": {
+        "message": "Бела листа"
+    },
+    "options_custom_rules_export": {
+        "message": "Извези"
+    },
+    "options_custom_rules_import": {
+        "message": "Увези"
+    },
+    "toast_filters_update_not_found": {
+        "message": "Nema pronađenih ažuriranja"
+    },
+    "toast_filters_update_error": {
+        "message": "Neuspešno preuzimanje ažuriranja. Pokušajte ponovo kasnije."
+    },
+    "page_blocked_go_back": {
+        "message": "Nazad"
+    },
+    "page_blocked_heading": {
+        "message": "Ova stranica je blokirana"
+    },
+    "page_blocked_note": {
+        "message": "Privremeni pristup će biti omogućen."
+    },
+    "page_blocked_proceed": {
+        "message": "Nastavi ipak"
+    },
+    "page_blocked_reason": {
+        "message": "Blokirano filter pravilom:"
+    },
+    "page_blocked_title": {
+        "message": "Stranica blokirana"
+    },
+    "popup_tab_blocked": {
+        "message": "Blokirano: $1"
+    },
+    "popup_tab_blocked_all": {
+        "message": "Ukupno: $1"
+    },
+    "context_block_site_ads": {
+        "message": "Block ad on this website..."
+    },
+    "context_complaint_site": {
+        "message": "Submit a complaint about this website..."
+    },
+    "context_site_filtering_disabled": {
+        "message": "AdBlocker Ultimate ne može da radi na ovom domenu"
+    },
+    "context_site_filtering_on": {
+        "message": "Omogući filtriranje na ovom sajtu"
+    },
+    "context_site_filtering_off": {
+        "message": "Onemogući filtriranje na ovom sajtu"
+    },
+    "context_update_filters": {
+        "message": "Proveri ažuriranja filtera"
+    },
+    "options_limits_exceeded_warning": {
+        "message": "Neki filteri nisu mogli biti omogućeni jer su prekoračena ograničenja pregledača"
+    },
+    "options_limits_view_details": {
+        "message": "Prikaži detalje"
+    },
+    "popup_limits_warning": {
+        "message": "Neki filteri su onemogućeni jer su prekoračena ograničenja pregledača"
+    },
+    "options_limits_bar_warning": {
+        "message": "Neki filteri su onemogućeni jer je tvoj pregledač dostigao ograničenje pravila. <limits-link>Pogledaj šta je pogođeno</limits-link> ili <upgrade-link>dobij neograničenu zaštitu</upgrade-link>."
+    },
+    "toast_filter_enabled_title": {
+        "message": "Filteri automatski aktivirani"
+    },
+    "options_number_icon_title": {
+        "message": "Prikaži broj u ikoni"
+    },
+    "options_page_title": {
+        "message": "Options"
+    },
+    "browser_action_popup_block_element": {
+        "message": "Избришите део"
+    },
+    "options_general": {
+        "message": "Opšte"
+    },
+    "options_menu": {
+        "message": "Meni"
+    },
+    "description": {
+        "message": "Врхунски алат за блокирање огласа. Блокирајте огласе на ИоуТубе-у, Фацебоок-у и свим другим веб локацијама бесплатно!"
+    },
+    "rate_us_button": {
+        "message": "Ocenite nas"
+    },
+    "rate_us_hooray": {
+        "message": "Bravo!"
+    },
+    "rate_us_adfree_browsing_achieved": {
+        "message": "Pregledanje bez reklama postignuto!"
+    },
+    "follow_us": {
+        "message": "Pratite nas na"
+    },
+    "contact_us": {
+        "message": "Kontaktirajte nas"
+    },
+    "report_bug": {
+        "message": "Prijavi grešku"
+    },
+    "privacy_policy": {
+        "message": "Politika privatnosti"
+    },
+    "official_website": {
+        "message": "Zvanični sajt"
+    },
+    "all_rights_reserved": {
+        "message": "Sva prava zadržana"
+    },
+    "version": {
+        "message": "Verzija"
+    },
+    "options_about_heading": {
+        "message": "I sve dosadne reklame su nestale!"
+    },
+    "options_allowlist_desc": {
+        "message": "Reklame na sajtovima dodanim na ovu Belu listu neće biti blokirane."
+    },
+    "options_err_no_txt_file": {
+        "message": "Dozvoljeni su samo .txt fajlovi!"
+    },
+    "options_err": {
+        "message": "Nešto je pošlo po zlu!"
+    },
+    "options_custom_rules": {
+        "message": "Pravila po meri"
+    },
+    "options_do_you_like_abu": {
+        "message": "Da li vam se dopada AdBlocker Ultimate?"
+    },
+    "options_desktop_callout": {
+        "message": "Naša desktop aplikacija ima više funkcija od ekstenzije za pregledač. Pogledajte šta propuštate."
+    },
+    "options_android_callout": {
+        "message": "Naša Android aplikacija ima više funkcija od ekstenzije za pregledač. Pogledajte šta propuštate."
+    },
+    "options_desktop_upgrade": {
+        "message": "Uporedite"
+    },
+    "options_android_upgrade": {
+        "message": "Preuzmite aplikaciju"
+    },
+    "options_editor_desc": {
+        "message": "U ovu listu možete dodati svoja pravila po meri. Napravite svoje filtere za reklame i dodajte ih ovde."
+    },
+    "options_number_icon_desc": {
+        "message": "Broj blokiranih reklama na svakoj stranici biće prikazan na ikoni ekstenzije."
+    },
+    "options_auto_activate_lang_filters_title": {
+        "message": "Automatski aktiviraj jezičke filtere"
+    },
+    "options_auto_activate_lang_filters_desc": {
+        "message": "Nakon otvaranja nekoliko stranica na određenom jeziku, filteri za taj jezik će biti automatski dodati i aktivirani."
+    },
+    "options_about": {
+        "message": "O aplikaciji"
+    },
+    "options_filters_update_success": {
+        "message": "Ažurirano $count$ filtera",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_success_single": {
+        "message": "Ažuriran $count$ filter",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_uptodate": {
+        "message": "Svi filteri su ažurirani"
+    },
+    "options_filters_update_error": {
+        "message": "Nije moguće ažurirati filtere. Pokušajte ponovo."
+    },
+    "options_filters": {
+        "message": "Filteri"
+    },
+    "options_filters_enabled": {
+        "message": "Omogućeno:"
+    },
+    "options_no_filters_enabled": {
+        "message": "Nema omogućenih filtera"
+    },
+    "options_filter_categories": {
+        "message": "Kategorije"
+    },
+    "options_search_results": {
+        "message": "Rezultati"
+    },
+    "options_filter_status_all": {
+        "message": "Svi"
+    },
+    "options_filter_status_enabled": {
+        "message": "Omogućeni"
+    },
+    "options_filter_status_disabled": {
+        "message": "Onemogućeni"
+    },
+    "options_search": {
+        "message": "Pretraga"
+    },
+    "options_confirm_filter_delete": {
+        "message": "Da li ste sigurni da želite da obrišete ovaj filter?"
+    },
+    "options_submit": {
+        "message": "Potvrdi"
+    },
+    "options_enter_url_or_path": {
+        "message": "Unesite validan URL ili putanju do fajla"
+    },
+    "options_new_filter": {
+        "message": "Novi filter"
+    },
+    "options_add_custom_filter": {
+        "message": "Dodaj prilagođeni filter"
+    },
+    "options_rate_us": {
+        "message": "Ocenite nas"
+    },
+    "options_enable_context_menu_title": {
+        "message": "Omogući kontekst meni"
+    },
+    "options_enable_context_menu_desc": {
+        "message": "Omogućava meni sa radnjama kada kliknete desnim tasterom na veb stranici."
+    },
+    "options_theme_title": {
+        "message": "Tema"
+    },
+    "options_theme_desc": {
+        "message": "Izaberite šemu boja za stranicu sa podešavanjima."
+    },
+    "options_theme_system": {
+        "message": "Sistemska"
+    },
+    "options_theme_light": {
+        "message": "Svetla"
+    },
+    "options_theme_dark": {
+        "message": "Tamna"
+    },
+    "popup_settings": {
+        "message": "Podešavanja"
+    },
+    "popup_get_abu_desktop": {
+        "message": "Preuzmi AdBlocker Ultimate za $platform$",
+        "placeholders": {
+            "platform": {
+                "content": "$1"
+            }
+        }
+    },
+    "popup_mobile_apps_title": {
+        "message": "Blokiraj reklame na mobilnom"
+    },
+    "popup_abu_for_android": {
+        "message": "AdBlocker Ultimate za Android"
+    },
+    "popup_abu_for_ios": {
+        "message": "AdBlocker Ultimate za iOS"
+    },
+    "popup_secure_page": {
+        "message": "Sigurna stranica"
+    },
+    "popup_protection_enabled": {
+        "message": "Zaštita: Omogućena"
+    },
+    "popup_protection_disabled": {
+        "message": "Zaštita: Onemogućena"
+    },
+    "options_want_abu_in_lang": {
+        "message": "Želite AdBlocker Ultimate na svom jeziku?"
+    },
+    "options_help_translate": {
+        "message": "Pomozite nam u prevodu!"
+    },
+    "popup_enabled_on_site": {
+        "message": "Omogućeno na ovom sajtu"
+    },
+    "filter_group_custom_filters": {
+        "message": "Prilagođeni filteri"
+    },
+    "desktop_app_is_running": {
+        "message": "Desktop aplikacija je pokrenuta"
+    },
+    "desktop_app_info": {
+        "message": "AdBlocking is handled by Adblocker Ultimate for Windows. However, you can still use this menu to manage your whitelist or to manually block certain ads."
+    },
+    "close": {
+        "message": "Zatvori"
+    },
+    "yes": {
+        "message": "Da"
+    },
+    "no": {
+        "message": "Ne"
+    },
+    "rate_us_send_feedback": {
+        "message": "Pošalji povratne informacije"
+    },
+    "rate_us_email": {
+        "message": "Email"
+    },
+    "rate_us_tell_how_to_improve": {
+        "message": "Recite nam kako možemo da se poboljšamo"
+    },
+    "rate_us_prompt": {
+        "message": "Uživajte u blokiranju reklama? Pomozite drugima da saznaju za nas."
+    },
+    "rate_us_message": {
+        "message": "Poruka"
+    },
+    "rate_us_thank_you": {
+        "message": "Hvala!"
+    },
+    "rate_us_no_thanks": {
+        "message": "Ne, hvala"
+    },
+    "options_built_in_rules_limit": {
+        "message": "Broj filter pravila: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filter_update_date": {
+        "message": "Poslednje ažuriranje: $date$",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            }
+        }
+    },
+    "filter_auto_enabled_desc": {
+        "message": "\"$filter$\" je sada omogućen",
+        "placeholders": {
+            "filter": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_custom_filters_user_scripts_required": {
+        "message": "Prilagođeni filteri sa scriptlet i JavaScript pravilima zahtevaju da je dozvola User Scripts API omogućena. Ovo omogućava ekstenziji da izvršava skripte iz prilagođenih filter pretplata."
+    },
+    "options_enable_developer_mode": {
+        "message": "Da biste omogućili prilagođene filtere, potrebno je da uključite <setting-name>Režim za programere</setting-name> u podešavanjima ekstenzija u Chrome-u. <learn-link>Saznajte više</learn-link>"
+    },
+    "options_allow_user_scripts": {
+        "message": "Da biste omogućili prilagođene filtere, potrebno je da uključite <setting-name>Dozvoli korisničke skripte</setting-name> na stranici sa detaljima ekstenzije. <learn-link>Saznajte više</learn-link>"
+    },
+    "options_open_extension_details": {
+        "message": "Otvori detalje ekstenzije"
+    },
+    "options_limits": {
+        "message": "Ograničenja"
+    },
+    "options_limits_intro": {
+        "message": "ograničava koliko filtera i pravila može biti aktivno istovremeno. Ograničenja se dele između svih tvojih ekstenzija u pregledaču."
+    },
+    "options_limits_subscriptions_heading": {
+        "message": "Ugrađeni filteri"
+    },
+    "options_limits_subscriptions_desc": {
+        "message": "Ugrađeni filteri koriste statički skup pravila i kvote statičkih pravila pregledača."
+    },
+    "options_limits_enabled_lists": {
+        "message": "Omogućeni filteri"
+    },
+    "options_limits_static_rules": {
+        "message": "Statička pravila"
+    },
+    "options_limits_static_regex": {
+        "message": "Statička regex pravila"
+    },
+    "options_limits_your_rules_heading": {
+        "message": "Tvoja pravila"
+    },
+    "options_limits_your_rules_desc": {
+        "message": "Prilagođena pravila i whitelist unosi dele kvote dinamičkih pravila pregledača."
+    },
+    "options_limits_dynamic_rules": {
+        "message": "Dinamička pravila"
+    },
+    "options_limits_dynamic_unsafe": {
+        "message": "Nesigurna dinamička pravila"
+    },
+    "options_limits_dynamic_regex": {
+        "message": "Dinamička regex pravila"
+    },
+    "options_limits_usage": {
+        "message": "$current$ od $maximum$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "maximum": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_related": {
+        "message": "Povezana podešavanja"
+    },
+    "options_limits_callout_title": {
+        "message": "Neki filteri su onemogućeni"
+    },
+    "options_limits_callout_body": {
+        "message": "Samo <text-strong>$active$ od $expected$</text-strong> vaših filtera je aktivno – vaš pregledač je ostao bez prostora za filter pravila. <text-strong>Naša desktop aplikacija nema ograničenja pravila</text-strong> i blokira oglase i pratioce na celom uređaju. Da biste nastavili da koristite ekstenziju, oslobodite prostor isključivanjem drugih ekstenzija ili filtera niskog prioriteta.",
+        "placeholders": {
+            "active": {
+                "content": "$1"
+            },
+            "expected": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_callout_body_generic": {
+        "message": "Vaš pregledač je ostao bez prostora za filter pravila, pa je isključio neke filtere. <text-strong>Naša desktop aplikacija nema ograničenja pravila</text-strong> i blokira oglase i pratioce na celom uređaju. Da biste nastavili da koristite ekstenziju, oslobodite prostor isključivanjem drugih ekstenzija ili filtera niskog prioriteta."
+    },
+    "options_limits_promo_title": {
+        "message": "Filtriranje bez ograničenja"
+    },
+    "options_limits_promo_body": {
+        "message": "Ograničenja pravila se dele sa ostalim ekstenzijama. Ako ih premašite, neki filteri će biti privremeno isključeni. <text-strong>Naša desktop aplikacija nema ograničenja pravila</text-strong> i blokira oglase i pratioce na celom uređaju. Da biste ostali u okviru ograničenja pregledača, svedite druge ekstenzije na minimum i izbegavajte filtere niskog prioriteta."
+    },
+    "options_limits_disabled_filters": {
+        "message": "Privremeno onemogućeni"
+    },
+    "options_limits_none": {
+        "message": "Nema"
+    },
+    "toast_filters_update_title_error": {
+        "message": "Neuspešna provera ažuriranja"
+    },
+    "toast_filters_update_filters": {
+        "message": "filteri su ažurirani"
+    },
+    "toast_filters_update_filter": {
+        "message": "filter je ažuriran"
+    },
+    "options_limits_reenable": {
+        "message": "Ponovo omogući"
+    },
+    "options_limits_reenable_failed": {
+        "message": "Nema dovoljno slobodne kvote. Isključi druge ekstenzije ili neiskorišćene filtere, pa pokušaj ponovo"
+    },
+    "options_limits_reenable_success": {
+        "message": "Filteri su ponovo omogućeni"
+    },
+    "options_limits_active_filters": {
+        "message": "Trenutno aktivni"
+    },
+    "options_limits_get_desktop": {
+        "message": "Preuzmi desktop aplikaciju"
+    },
+    "options_limits_warning": {
+        "message": "Neki filteri su onemogućeni zbog ograničenja pregledača."
+    },
+    "options_limits_dismiss": {
+        "message": "Zatvori"
+    }
+}

@@ -1,0 +1,202 @@
+ytm-upsell,
+ytm-mealbar-promo-renderer,
+ytm-app-promo-renderer,
+ytm-open-app-button,
+.open-app-button,
+.badge-promo,
+ytm-paid-content-overlay-renderer,
+.ytp-ad-module,
+.ytp-ad-overlay-container,
+.ytp-ad-player-overlay,
+.video-ads,
+#player-ads,
+#masthead-ad,
+ad-slot-renderer,
+ytm-promoted-sparkles-web-renderer,
+ytm-companion-slot,
+ytm-banner-promo-renderer,
+ytm-pivot-bar-renderer,
+ytm-mobile-topbar-renderer,
+.mobile-topbar-header,
+.pivot-bar-renderer,
+ytm-upsell-dialog-renderer,
+ytm-mealbar-promo-renderer,
+ytm-feed-filter-chip-bar-renderer,
+#filter-chip-bar,
+ytm-browse chip-bar-view-model,
+ytm-single-column-browse-results-renderer chip-bar-view-model {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+html,
+body,
+ytm-app,
+#app {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+ytm-app {
+  --ytm-pivot-bar-height: 0px !important;
+}
+
+.ytp-spinner,
+.ytp-spinner-container,
+.ytp-spinner-svg,
+.ytp-spinner-message,
+ytm-spinning-logo-renderer,
+ytm-activity-indicator,
+.activity-indicator,
+.player-spinner,
+.loading-spinner,
+#spinner,
+.spinner {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+ytm-continuation-item-renderer,
+ytd-continuation-item-renderer {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 72px !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
+ytm-app.sticky-player #player-container-id,
+ytm-app.sticky-player .player-container,
+#player-container-id.sticky-player,
+.player-container.sticky-player,
+ytm-miniplayer,
+ytm-miniplayer-bar-renderer,
+.miniplayer {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 40 !important;
+}
+
+html.ytf-mini,
+html.ytf-mini body,
+html.ytf-mini ytm-app,
+html.ytf-mini #app {
+  background: #000 !important;
+  overflow: hidden !important;
+}
+
+html.ytf-mini ytm-watch > *:not(#player-container-id):not(.player-container),
+html.ytf-mini ytm-item-section-renderer,
+html.ytf-mini ytm-single-column-watch-next-results-renderer,
+html.ytf-mini .watch-below-the-player,
+html.ytf-mini ytm-comments-entry-point-header-renderer {
+  display: none !important;
+}
+
+html.ytf-mini #player-container-id,
+html.ytf-mini .player-container,
+html.ytf-mini ytm-player,
+html.ytf-mini .html5-video-player,
+html.ytf-mini video {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  background: #000 !important;
+}
+
+html.ytf-mini .ytp-chrome-top,
+html.ytf-mini .ytp-chrome-bottom,
+html.ytf-mini .ytp-gradient-top,
+html.ytf-mini .ytp-gradient-bottom,
+html.ytf-mini .ytp-chrome-controls,
+html.ytf-mini .ytp-progress-bar-container,
+html.ytf-mini .ytp-spinner,
+html.ytf-mini .ytp-spinner-container,
+html.ytf-mini .ytp-pause-overlay,
+html.ytf-mini .ytp-large-play-button,
+html.ytf-mini .ytp-cued-thumbnail-overlay,
+html.ytf-mini .ytp-watermark,
+html.ytf-mini .ytp-impression-link,
+html.ytf-mini ytm-watch-metadata,
+html.ytf-mini ytm-slim-video-metadata-renderer,
+html.ytf-mini ytm-single-column-watch-next-results-renderer,
+html.ytf-mini .related-chips-slot-wrapper,
+html.ytf-mini ytm-item-section-renderer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 500px) and (max-height: 500px) {
+  html,
+  body,
+  ytm-app,
+  #app {
+    background: #000 !important;
+    overflow: hidden !important;
+  }
+
+  ytm-watch > *:not(#player-container-id):not(.player-container),
+  ytm-item-section-renderer,
+  ytm-single-column-watch-next-results-renderer,
+  .watch-below-the-player,
+  ytm-comments-entry-point-header-renderer,
+  .ytp-chrome-top,
+  .ytp-chrome-bottom,
+  .ytp-gradient-top,
+  .ytp-gradient-bottom,
+  .ytp-chrome-controls,
+  .ytp-progress-bar-container,
+  .ytp-spinner,
+  .ytp-spinner-container,
+  .ytp-pause-overlay,
+  .ytp-large-play-button,
+  ytm-watch-metadata,
+  ytm-slim-video-metadata-renderer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #player-container-id,
+  .player-container,
+  ytm-player,
+  .html5-video-player,
+  video {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    background: #000 !important;
+  }
+}
+
+bottom-sheet-container,
+ytm-bottom-sheet-renderer,
+ytm-menu-popup-renderer,
+ytm-popup-container,
+body > #menu,
+.ytp-settings-menu,
+.ytp-popup,
+.player-settings-menu {
+  pointer-events: auto !important;
+  visibility: visible !important;
+  z-index: 2147483646 !important;
+}

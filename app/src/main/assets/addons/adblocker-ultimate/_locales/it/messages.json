@@ -1,0 +1,522 @@
+{
+    "assistant_select_element": {
+        "message": "Modalità selezione"
+    },
+    "assistant_select_element_ext": {
+        "message": "Cliccare su un qualsiasi elemento della pagina o  "
+    },
+    "assistant_select_element_cancel": {
+        "message": "annullare tale modalità"
+    },
+    "assistant_block_element": {
+        "message": "Blocca elemento"
+    },
+    "assistant_block_element_explain": {
+        "message": "Configurazione regola di blocco elementi"
+    },
+    "assistant_extended_settings": {
+        "message": "Impostazioni avanzate..."
+    },
+    "assistant_slider_explain": {
+        "message": "Regola il cursore per ridimensionare il riquadro"
+    },
+    "assistant_apply_rule_to_all_sites": {
+        "message": "Applica questa regola ad ogni sito web"
+    },
+    "assistant_block_by_reference": {
+        "message": "Blocca elemento tramite URL"
+    },
+    "assistant_block_similar": {
+        "message": "Blocca elementi simili"
+    },
+    "assistant_block": {
+        "message": "Blocca"
+    },
+    "assistant_another_element": {
+        "message": "Seleziona ulteriore elemento"
+    },
+    "assistant_preview_start": {
+        "message": "Anteprima"
+    },
+    "assistant_preview_end": {
+        "message": "Chiudi anteprima"
+    },
+    "name": {
+        "message": "AdBlocker Ultimate"
+    },
+    "options_allowlist": {
+        "message": "Lista bianca"
+    },
+    "options_custom_rules_export": {
+        "message": "Esporta"
+    },
+    "options_custom_rules_import": {
+        "message": "Importa"
+    },
+    "toast_filters_update_not_found": {
+        "message": "Nessun aggiornamento trovato"
+    },
+    "toast_filters_update_error": {
+        "message": "Impossibile ottenere gli aggiornamenti. Si prega di riprovare più tardi."
+    },
+    "page_blocked_go_back": {
+        "message": "Torna indietro"
+    },
+    "page_blocked_heading": {
+        "message": "Questa pagina è stata bloccata"
+    },
+    "page_blocked_note": {
+        "message": "L’accesso temporaneo sarà consentito."
+    },
+    "page_blocked_proceed": {
+        "message": "Procedi comunque"
+    },
+    "page_blocked_reason": {
+        "message": "Bloccato dalla regola del filtro:"
+    },
+    "page_blocked_title": {
+        "message": "Pagina bloccata"
+    },
+    "popup_tab_blocked": {
+        "message": "Bloccati: $1"
+    },
+    "popup_tab_blocked_all": {
+        "message": "Totale: $1"
+    },
+    "context_block_site_ads": {
+        "message": "Blocca annuncio su questo sito..."
+    },
+    "context_complaint_site": {
+        "message": "Invia reclamo riguardo questo sito..."
+    },
+    "context_site_filtering_disabled": {
+        "message": "AdBlocker Ultimate non può essere eseguito su questo dominio"
+    },
+    "context_site_filtering_on": {
+        "message": "Attiva filtraggio su questo sito"
+    },
+    "context_site_filtering_off": {
+        "message": "Disattiva filtraggio su questo sito"
+    },
+    "context_update_filters": {
+        "message": "Controlla aggiornamenti filtro"
+    },
+    "options_limits_exceeded_warning": {
+        "message": "Alcuni filtri non possono essere attivati perché sono stati superati i limiti del browser"
+    },
+    "options_limits_view_details": {
+        "message": "Visualizza dettagli"
+    },
+    "popup_limits_warning": {
+        "message": "Alcuni filtri sono stati disattivati perché sono stati superati i limiti del browser"
+    },
+    "options_limits_bar_warning": {
+        "message": "Alcuni filtri sono stati disattivati perché il tuo browser ha raggiunto il limite di regole. <limits-link>Vedi cosa è stato interessato</limits-link> o <upgrade-link>ottieni protezione illimitata</upgrade-link>."
+    },
+    "toast_filter_enabled_title": {
+        "message": "Filtri ad attivazione automatica"
+    },
+    "options_number_icon_title": {
+        "message": "Mostra numero nell'icona"
+    },
+    "options_page_title": {
+        "message": "Opzioni"
+    },
+    "browser_action_popup_block_element": {
+        "message": "Blocca elemento"
+    },
+    "options_general": {
+        "message": "Generale"
+    },
+    "options_menu": {
+        "message": "Menu"
+    },
+    "description": {
+        "message": "Lo strumento di blocco degli annunci definitivo. Blocca gli annunci su YouTube, Facebook e tutti gli altri siti Web gratuitamente!"
+    },
+    "rate_us_button": {
+        "message": "Valutaci"
+    },
+    "rate_us_hooray": {
+        "message": "Evviva!"
+    },
+    "rate_us_adfree_browsing_achieved": {
+        "message": "Navigazione senza pubblicità raggiunta!"
+    },
+    "follow_us": {
+        "message": "Seguici su"
+    },
+    "contact_us": {
+        "message": "Contattaci"
+    },
+    "report_bug": {
+        "message": "Segnala un bug"
+    },
+    "privacy_policy": {
+        "message": "Politica di Riservatezza"
+    },
+    "official_website": {
+        "message": "Sito ufficiale"
+    },
+    "all_rights_reserved": {
+        "message": "Tutti i diritti riservati"
+    },
+    "version": {
+        "message": "Versione"
+    },
+    "options_about_heading": {
+        "message": "E tutti gli annunci fastidiosi sono fuori!"
+    },
+    "options_allowlist_desc": {
+        "message": "Gli annunci sui siti web aggiunti a questo elenco non saranno bloccati."
+    },
+    "options_err_no_txt_file": {
+        "message": "Sono consentiti solo file .txt!"
+    },
+    "options_err": {
+        "message": "Qualcosa è andato storto!"
+    },
+    "options_custom_rules": {
+        "message": "Regole personalizzate"
+    },
+    "options_do_you_like_abu": {
+        "message": "Vi piace AdBlocker Ultimate?"
+    },
+    "options_desktop_callout": {
+        "message": "La nostra app desktop offre più funzionalità rispetto all'estensione del browser. Scopri cosa ti stai perdendo."
+    },
+    "options_android_callout": {
+        "message": "La nostra app Android offre più funzionalità rispetto all'estensione del browser. Scopri cosa ti stai perdendo."
+    },
+    "options_desktop_upgrade": {
+        "message": "Confronta"
+    },
+    "options_android_upgrade": {
+        "message": "Scarica l'app"
+    },
+    "options_editor_desc": {
+        "message": "In questo elenco puoi aggiungere le tue regole personalizzate. Crea i tuoi filtri per gli annunci e aggiungili qui."
+    },
+    "options_number_icon_desc": {
+        "message": "Il numero di annunci bloccati su ogni pagina verrà mostrato nell'icona dell'estensione"
+    },
+    "options_auto_activate_lang_filters_title": {
+        "message": "Attiva automaticamente i filtri specifici della lingua"
+    },
+    "options_auto_activate_lang_filters_desc": {
+        "message": "Dopo aver aperto alcune pagine in una lingua, i filtri per questa lingua verranno automaticamente aggiunti e attivati."
+    },
+    "options_about": {
+        "message": "Al riguardo"
+    },
+    "options_filters_update_success": {
+        "message": "Aggiornati $count$ filtri",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_success_single": {
+        "message": "Aggiornato $count$ filtro",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filters_update_uptodate": {
+        "message": "Tutti i filtri sono aggiornati"
+    },
+    "options_filters_update_error": {
+        "message": "Impossibile aggiornare i filtri. Riprova."
+    },
+    "options_filters": {
+        "message": "Filtri"
+    },
+    "options_filters_enabled": {
+        "message": "Abilitati:"
+    },
+    "options_no_filters_enabled": {
+        "message": "Nessun filtro attivo"
+    },
+    "options_filter_categories": {
+        "message": "Categorie"
+    },
+    "options_search_results": {
+        "message": "Risultati"
+    },
+    "options_filter_status_all": {
+        "message": "Tutti"
+    },
+    "options_filter_status_enabled": {
+        "message": "Attivato"
+    },
+    "options_filter_status_disabled": {
+        "message": "Disattivato"
+    },
+    "options_search": {
+        "message": "Ricerca"
+    },
+    "options_confirm_filter_delete": {
+        "message": "Sicuri di voler rimuovere questo filtro?"
+    },
+    "options_submit": {
+        "message": "Invia"
+    },
+    "options_enter_url_or_path": {
+        "message": "Inserisci URL o percorso file valido"
+    },
+    "options_new_filter": {
+        "message": "Nuovo filtro"
+    },
+    "options_add_custom_filter": {
+        "message": "Aggiungi filtro personalizzato"
+    },
+    "options_rate_us": {
+        "message": "Valutaci"
+    },
+    "options_enable_context_menu_title": {
+        "message": "Abilita menu contestuale"
+    },
+    "options_enable_context_menu_desc": {
+        "message": "Abilita un menu di azioni disponibili quando fai clic destro su una pagina web."
+    },
+    "options_theme_title": {
+        "message": "Tema"
+    },
+    "options_theme_desc": {
+        "message": "Scegli la combinazione di colori per la pagina delle impostazioni."
+    },
+    "options_theme_system": {
+        "message": "Sistema"
+    },
+    "options_theme_light": {
+        "message": "Chiaro"
+    },
+    "options_theme_dark": {
+        "message": "Scuro"
+    },
+    "popup_settings": {
+        "message": "Gestisci opzioni"
+    },
+    "popup_get_abu_desktop": {
+        "message": "Scarica AdBlocker Ultimate per $platform$",
+        "placeholders": {
+            "platform": {
+                "content": "$1"
+            }
+        }
+    },
+    "popup_mobile_apps_title": {
+        "message": "Blocca le pubblicità su mobile"
+    },
+    "popup_abu_for_android": {
+        "message": "AdBlocker Ultimate per Android"
+    },
+    "popup_abu_for_ios": {
+        "message": "AdBlocker Ultimate per iOS"
+    },
+    "popup_secure_page": {
+        "message": "Pagina sicura"
+    },
+    "popup_protection_enabled": {
+        "message": "Protezione: attiva"
+    },
+    "popup_protection_disabled": {
+        "message": "Protezione: inattiva"
+    },
+    "options_want_abu_in_lang": {
+        "message": "Vuoi AdBlocker Ultimate nella tua lingua?"
+    },
+    "options_help_translate": {
+        "message": "Aiutaci con la traduzione!"
+    },
+    "popup_enabled_on_site": {
+        "message": "Acceso su questo sito"
+    },
+    "filter_group_custom_filters": {
+        "message": "Filtri personalizzati"
+    },
+    "desktop_app_is_running": {
+        "message": "Applicazione desktop in esecuzione"
+    },
+    "desktop_app_info": {
+        "message": "AdBlocking è gestito da Adblocker Ultimate per Windows. Tuttavia, è ancora possibile utilizzare questo menù per gestire la lista bianca o per bloccare manualmente determinate pubblicità."
+    },
+    "close": {
+        "message": "Chiudi"
+    },
+    "yes": {
+        "message": "Sì"
+    },
+    "no": {
+        "message": "No"
+    },
+    "rate_us_send_feedback": {
+        "message": "Invia feedback"
+    },
+    "rate_us_email": {
+        "message": "E-Mail"
+    },
+    "rate_us_tell_how_to_improve": {
+        "message": "Per favore, diteci come possiamo migliorare"
+    },
+    "rate_us_prompt": {
+        "message": "Vi godete il blocco pubblicità? Aiutate gli altri a scoprirci."
+    },
+    "rate_us_message": {
+        "message": "Messaggio"
+    },
+    "rate_us_thank_you": {
+        "message": "Grazie!"
+    },
+    "rate_us_no_thanks": {
+        "message": "No, grazie"
+    },
+    "options_built_in_rules_limit": {
+        "message": "Numero regole filtro: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_filter_update_date": {
+        "message": "Ultimo aggiornamento: $date$",
+        "placeholders": {
+            "date": {
+                "content": "$1"
+            }
+        }
+    },
+    "filter_auto_enabled_desc": {
+        "message": "\"$filter$\" è ora abilitato",
+        "placeholders": {
+            "filter": {
+                "content": "$1"
+            }
+        }
+    },
+    "options_custom_filters_user_scripts_required": {
+        "message": "I filtri personalizzati con regole scriptlet e JavaScript richiedono l’attivazione del permesso User Scripts API. Questo consente all’estensione di eseguire script dalle sottoscrizioni filtro personalizzate."
+    },
+    "options_enable_developer_mode": {
+        "message": "Per abilitare i filtri personalizzati, devi attivare la <setting-name>Modalità sviluppatore</setting-name> nelle impostazioni delle estensioni di Chrome. <learn-link>Scopri di più</learn-link>"
+    },
+    "options_allow_user_scripts": {
+        "message": "Per abilitare i filtri personalizzati, devi attivare <setting-name>Consenti script utente</setting-name> nella pagina dei dettagli dell’estensione. <learn-link>Scopri di più</learn-link>"
+    },
+    "options_open_extension_details": {
+        "message": "Apri dettagli estensione"
+    },
+    "options_limits": {
+        "message": "Limiti"
+    },
+    "options_limits_intro": {
+        "message": "limita quanti filtri e regole possono essere attivi contemporaneamente. I limiti sono condivisi tra tutte le estensioni del browser."
+    },
+    "options_limits_subscriptions_heading": {
+        "message": "Filtri integrati"
+    },
+    "options_limits_subscriptions_desc": {
+        "message": "I filtri integrati usano il set di regole statiche e le quote statiche del browser."
+    },
+    "options_limits_enabled_lists": {
+        "message": "Filtri attivati"
+    },
+    "options_limits_static_rules": {
+        "message": "Regole statiche"
+    },
+    "options_limits_static_regex": {
+        "message": "Regole statiche regex"
+    },
+    "options_limits_your_rules_heading": {
+        "message": "Le tue regole"
+    },
+    "options_limits_your_rules_desc": {
+        "message": "Le regole personalizzate e le voci della whitelist condividono le quote delle regole dinamiche del browser."
+    },
+    "options_limits_dynamic_rules": {
+        "message": "Regole dinamiche"
+    },
+    "options_limits_dynamic_unsafe": {
+        "message": "Regole dinamiche non sicure"
+    },
+    "options_limits_dynamic_regex": {
+        "message": "Regole dinamiche regex"
+    },
+    "options_limits_usage": {
+        "message": "$current$ di $maximum$",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "maximum": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_related": {
+        "message": "Impostazioni correlate"
+    },
+    "options_limits_callout_title": {
+        "message": "Alcuni filtri sono stati disattivati"
+    },
+    "options_limits_callout_body": {
+        "message": "Solo <text-strong>$active$ su $expected$</text-strong> filtri sono attivi: il tuo browser ha esaurito lo spazio per le regole di filtraggio. <text-strong>La nostra app desktop non ha limiti di regole</text-strong> e blocca annunci e tracker su tutto il dispositivo. Per continuare a usare l'estensione, libera spazio disattivando altre estensioni o filtri a bassa priorità.",
+        "placeholders": {
+            "active": {
+                "content": "$1"
+            },
+            "expected": {
+                "content": "$2"
+            }
+        }
+    },
+    "options_limits_callout_body_generic": {
+        "message": "Il tuo browser ha esaurito lo spazio per le regole di filtraggio e ha disattivato alcuni filtri. <text-strong>La nostra app desktop non ha limiti di regole</text-strong> e blocca annunci e tracker su tutto il dispositivo. Per continuare a usare l'estensione, libera spazio disattivando altre estensioni o filtri a bassa priorità."
+    },
+    "options_limits_promo_title": {
+        "message": "Filtra senza limiti"
+    },
+    "options_limits_promo_body": {
+        "message": "I limiti delle regole sono condivisi con le altre estensioni. Se li superi, alcuni filtri verranno disattivati temporaneamente. <text-strong>La nostra app desktop non ha limiti di regole</text-strong> e blocca annunci e tracker su tutto il dispositivo. Per restare nei limiti del browser, riduci al minimo le altre estensioni ed evita filtri a bassa priorità."
+    },
+    "options_limits_disabled_filters": {
+        "message": "Disattivati temporaneamente"
+    },
+    "options_limits_none": {
+        "message": "Nessuno"
+    },
+    "toast_filters_update_title_error": {
+        "message": "Impossibile verificare aggiornamenti"
+    },
+    "toast_filters_update_filters": {
+        "message": "i filtri sono stati aggiornati"
+    },
+    "toast_filters_update_filter": {
+        "message": "il filtro è stato aggiornato"
+    },
+    "options_limits_reenable": {
+        "message": "Riattiva"
+    },
+    "options_limits_reenable_failed": {
+        "message": "Quota libera insufficiente. Disattiva altre estensioni o filtri inutilizzati e riprova"
+    },
+    "options_limits_reenable_success": {
+        "message": "I filtri sono stati riattivati"
+    },
+    "options_limits_active_filters": {
+        "message": "Attivi al momento"
+    },
+    "options_limits_get_desktop": {
+        "message": "Scarica app desktop"
+    },
+    "options_limits_warning": {
+        "message": "Alcuni filtri sono stati disattivati a causa dei limiti del browser."
+    },
+    "options_limits_dismiss": {
+        "message": "Ignora"
+    }
+}
