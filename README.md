@@ -46,7 +46,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n app.ytf/.MainActivity
 ```
 
-The debug APK includes `arm64-v8a` for phones.
+The debug APK includes only `arm64-v8a` phone libraries. Emulator `x86_64` files are left out to keep the install smaller.
 
 This machine currently has Android SDK 36, so the app pins GeckoView 146. Newer GeckoView builds need SDK 37.
 

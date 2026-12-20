@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "YTF Shell",
-  "version": "1.2.12",
+  "version": "1.2.13",
   "description": "Hides YouTube site chrome so the app feels native.",
   "permissions": [
     "geckoViewAddons",

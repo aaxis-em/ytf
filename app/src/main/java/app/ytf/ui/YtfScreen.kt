@@ -230,6 +230,11 @@ fun YtfScreen(
             currentUrl = restore
         }
         YtfApplication.instance.notifyForeground()
+        miniSession?.let { player ->
+            keepSessionAlive(player)
+            YtfApplication.instance.setKeepAlive(true, player)
+            YtfApplication.instance.setMiniplayer(true, player)
+        }
     }
 
     fun closePopup() {

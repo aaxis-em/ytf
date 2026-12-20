@@ -71,6 +71,12 @@ object YoutubeHosts {
         "ad.youtube.com",
         "ads.youtube.com",
         "s.youtube.com",
+        "googleads.g.doubleclick.net",
+        "tpc.googlesyndication.com",
+        "2mdn.net",
+        "ads.google.com",
+        "ad.doubleclick.net",
+        "fundingchoicesmessages.google.com",
     )
 
     fun isAllowedTopLevel(url: String?): Boolean {

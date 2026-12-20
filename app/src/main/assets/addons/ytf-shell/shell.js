@@ -39,6 +39,221 @@
     return /\/watch|\/shorts\//.test(location.pathname);
   }
 
+  function playerRoot() {
+    return document.getElementById("movie_player") || document.querySelector(".html5-video-player, ytm-player");
+  }
+
+  function adPlaying() {
+    const player = playerRoot();
+    if (player && (player.classList.contains("ad-showing") || player.classList.contains("ad-interrupting"))) {
+      return true;
+    }
+    const overlay = document.querySelector(".ytp-ad-player-overlay, .ytp-ad-preview-container, .ytm-ad-player-overlay");
+    if (overlay && isShown(overlay)) return true;
+    const skip = document.querySelector(
+      ".ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, button[aria-label*='Skip ad' i], button[aria-label*='Skip ads' i]",
+    );
+    return Boolean(skip && isShown(skip));
+  }
+
+  function pruneAdFields(value, depth) {
+    if (!value || typeof value !== "object" || depth > 10) return;
+    if (Array.isArray(value)) {
+      for (let i = 0; i < value.length; i += 1) pruneAdFields(value[i], depth + 1);
+      return;
+    }
+    ["adPlacements", "adSlots", "playerAds", "adBreakHeartbeatParams", "adPlacementsMetadata"].forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(value, key)) {
+        try {
+          delete value[key];
+        } catch (error) {
+          // Some player objects lock these fields.
+        }
+      }
+    });
+    if (value.playerResponse) pruneAdFields(value.playerResponse, depth + 1);
+    if (value.unserializedPrefetchData) pruneAdFields(value.unserializedPrefetchData, depth + 1);
+  }
+
+  function installPageAdGuard() {
+    const page = window.wrappedJSObject;
+    if (!page || typeof exportFunction !== "function") return;
+    try {
+      if (page.JSON && typeof page.JSON.parse === "function" && !page.JSON.__ytfAdGuard) {
+        const originalParse = page.JSON.parse;
+        exportFunction(
+          function (text, reviver) {
+            const parsed = originalParse.call(page.JSON, text, reviver);
+            try {
+              if (typeof text === "string" && /adPlacements|adSlots|playerAds|adBreakHeartbeatParams/.test(text)) {
+                pruneAdFields(parsed, 0);
+              }
+            } catch (error) {
+              // Keep the original player response if pruning fails.
+            }
+            return parsed;
+          },
+          page.JSON,
+          { defineAs: "parse" },
+        );
+        page.JSON.__ytfAdGuard = true;
+      }
+    } catch (error) {
+      // Page JSON may not be writable yet.
+    }
+    try {
+      pruneAdFields(page.ytInitialPlayerResponse, 0);
+      pruneAdFields(page.playerResponse, 0);
+    } catch (error) {
+      // Initial player data may not exist yet.
+    }
+  }
+
+  function clickSkipAd() {
+    const selectors = [
+      ".ytp-ad-skip-button",
+      ".ytp-ad-skip-button-modern",
+      ".ytp-skip-ad-button",
+      ".ytp-ad-skip-button-container button",
+      "button.ytp-ad-skip-button-modern",
+      ".videoAdUiSkipButton",
+      ".ytm-skip-ad-button",
+      "button[aria-label*='Skip ad' i]",
+      "button[aria-label*='Skip ads' i]",
+      "button[aria-label*='Skip Ad' i]",
+      ".ytp-ad-overlay-close-button",
+      ".ytp-ad-overlay-close-container",
+    ];
+    for (const selector of selectors) {
+      const button = document.querySelector(selector);
+      if (button && isShown(button)) {
+        button.click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function hideAdNodes() {
+    const selectors = [
+      "ad-slot-renderer",
+      "ytm-promoted-sparkles-web-renderer",
+      "ytm-promoted-video-renderer",
+      "ytm-companion-ad-renderer",
+      "ytm-companion-slot",
+      "ytm-search-pyv-renderer",
+      "ytm-banner-promo-renderer",
+      "ytm-paid-content-overlay-renderer",
+      "ytm-ad-slot-renderer",
+      "ytm-rich-item-renderer:has(ad-slot-renderer)",
+      "ytm-item-section-renderer:has(ad-slot-renderer)",
+      "ytm-item-section-renderer:has(ytm-promoted-video-renderer)",
+      "ytm-item-section-renderer:has(ytm-promoted-sparkles-web-renderer)",
+      ".ytp-ad-module",
+      ".ytp-ad-overlay-container",
+      ".ytp-ad-player-overlay",
+      ".ytp-ad-preview-container",
+      ".video-ads",
+      "#player-ads",
+      "#masthead-ad",
+      "ytd-ad-slot-renderer",
+      "ytd-in-feed-ad-layout-renderer",
+      "ytd-display-ad-renderer",
+      "ytd-promoted-sparkles-web-renderer",
+      "ytd-banner-promo-renderer",
+    ];
+    selectors.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((node) => {
+        if (isContinuation(node)) return;
+        node.style.setProperty("display", "none", "important");
+        node.style.setProperty("visibility", "hidden", "important");
+        node.style.setProperty("height", "0", "important");
+        node.style.setProperty("max-height", "0", "important");
+        node.style.setProperty("overflow", "hidden", "important");
+        node.style.setProperty("pointer-events", "none", "important");
+      });
+    });
+    document.querySelectorAll("ytm-popup-container, ytm-upsell-dialog-renderer, tp-yt-paper-dialog, ytm-mealbar-promo-renderer").forEach((node) => {
+      const text = (node.textContent || "").toLowerCase();
+      if (
+        text.includes("ad blocker") ||
+        text.includes("adblock") ||
+        text.includes("youtube premium") ||
+        text.includes("no interruptions") ||
+        text.includes("try 1 month")
+      ) {
+        node.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  let skippedAd = false;
+
+  function restoreAfterAd() {
+    if (!skippedAd || adPlaying()) return;
+    skippedAd = false;
+    const video = videoEl();
+    if (video) {
+      try {
+        video.muted = false;
+        video.playbackRate = 1;
+      } catch (error) {
+        // The content video may not be ready yet.
+      }
+    }
+    const api = playerApi();
+    if (api && typeof api.unMute === "function") {
+      try {
+        api.unMute();
+      } catch (error) {
+        // Player API may not be ready yet.
+      }
+    }
+    if (api && typeof api.setPlaybackRate === "function") {
+      try {
+        api.setPlaybackRate(1);
+      } catch (error) {
+        // Player API may not be ready yet.
+      }
+    }
+  }
+
+  function skipAds() {
+    installPageAdGuard();
+    const playing = adPlaying();
+    hideAdNodes();
+    if (!playing) {
+      restoreAfterAd();
+      return false;
+    }
+    skippedAd = true;
+    clickSkipAd();
+    const video = videoEl();
+    const api = playerApi();
+    if (video) {
+      try {
+        video.muted = true;
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          video.currentTime = Math.max(0, video.duration - 0.05);
+        } else {
+          video.playbackRate = 16;
+        }
+      } catch (error) {
+        // Some ad streams reject seeks.
+      }
+    }
+    if (api && typeof api.seekTo === "function" && typeof api.getDuration === "function") {
+      try {
+        const duration = api.getDuration();
+        if (duration > 0) api.seekTo(duration, true);
+      } catch (error) {
+        // Player API may not expose ad duration yet.
+      }
+    }
+    clickSkipAd();
+    return true;
+  }
+
   function isMiniViewport() {
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -52,7 +267,8 @@
   }
 
   function shouldHoldPlayback() {
-    return keepAlive || shouldUseMiniLayout() || (isWatchPage() && !userPaused);
+    if (adPlaying()) return false;
+    return keepAlive || shouldUseMiniLayout() || (!appInForeground && isWatchPage() && !userPaused);
   }
 
   function spoofVisible() {
@@ -187,6 +403,7 @@
 
   function resumeIfNeeded() {
     if (userPaused) return;
+    if (skipAds()) return;
     if (!shouldHoldPlayback()) return;
     patchPlayerPause();
     const video = videoEl();
@@ -287,6 +504,7 @@
     reportOverlay();
     applyMiniLayout();
     hideLoaders();
+    skipAds();
     resumeIfNeeded();
   }
 
@@ -423,6 +641,7 @@
   try {
     const nativePause = HTMLMediaElement.prototype.pause;
     HTMLMediaElement.prototype.pause = function () {
+      if (adPlaying()) return nativePause.apply(this, arguments);
       if (shouldHoldPlayback() && !userPaused && isWatchPage()) return;
       return nativePause.apply(this, arguments);
     };
@@ -460,6 +679,7 @@
   document.addEventListener(
     "pause",
     (event) => {
+      if (adPlaying() || skipAds()) return;
       if (!shouldHoldPlayback()) return;
       if (userPaused) return;
       const video = event.target;
@@ -564,6 +784,7 @@
     // Native port is available only with GeckoView addon permissions.
   }
 
+  installPageAdGuard();
   patchPlayerPause();
   applyMiniLayout();
   scrub();
@@ -572,4 +793,5 @@
   window.addEventListener("scroll", maybeLoadMore, { passive: true, capture: true });
   window.setInterval(reportAuth, 4000);
   window.setInterval(reportOverlay, 800);
+  window.setInterval(skipAds, 250);
 })();

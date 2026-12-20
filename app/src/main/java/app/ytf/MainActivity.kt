@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import app.ytf.ui.CoolLoader
 import app.ytf.ui.YtfLogo
 import app.ytf.ui.YtfScreen
@@ -69,7 +72,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        runtime = (application as YtfApplication).startRuntime()
+        val app = application as YtfApplication
+        val created = app.startRuntime()
+        lifecycleScope.launch {
+            val started = System.currentTimeMillis()
+            while (!app.adblockReady && app.adblockError == null && System.currentTimeMillis() - started < 12_000) {
+                delay(50)
+            }
+            // Give AdBlocker Ultimate a moment to compile filters before YouTube loads.
+            if (app.adblockReady) delay(1200)
+            runtime = created
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -112,11 +125,9 @@ class MainActivity : ComponentActivity() {
         YtfApplication.instance.mainSession?.setActive(true)
         YtfApplication.instance.spareSession?.setActive(true)
         YtfApplication.instance.notifyForeground()
-        if (watching || YtfApplication.instance.holdPlayback) {
-            YtfApplication.instance.setKeepAlive(true)
-        } else {
-            YtfApplication.instance.setKeepAlive(false)
-        }
+        // Keep-alive is only for background or the in-app mini player.
+        // Leaving it on during a normal watch keeps ads from pausing or skipping.
+        YtfApplication.instance.setKeepAlive(false)
     }
 
     override fun onDestroy() {

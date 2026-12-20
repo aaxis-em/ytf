@@ -449,7 +449,7 @@ class YtfApplication : Application() {
         const val ADBLOCK_LOCATION = "resource://android/assets/addons/adblocker-ultimate/"
         const val SHELL_ID = "shell@ytf.app"
         const val SHELL_LOCATION = "resource://android/assets/addons/ytf-shell/"
-        const val SHELL_VERSION = "1.2.12"
+        const val SHELL_VERSION = "1.2.13"
 
         lateinit var instance: YtfApplication
             private set
