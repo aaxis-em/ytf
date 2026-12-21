@@ -230,6 +230,9 @@ fun YtfScreen(
             currentUrl = restore
         }
         YtfApplication.instance.notifyForeground()
+        if (!YtfApplication.instance.userPaused && (YtfApplication.instance.holdPlayback || isWatchUrl(currentUrl))) {
+            YtfApplication.instance.resumePlayback(visible)
+        }
         miniSession?.let { player ->
             keepSessionAlive(player)
             YtfApplication.instance.setKeepAlive(true, player)
@@ -559,7 +562,7 @@ fun YtfScreen(
 
             override fun onPause(session: GeckoSession, mediaSession: MediaSession) {
                 if (miniSession != null && session !== miniSession) return
-                if (!YtfApplication.instance.appInForeground && YtfApplication.instance.holdPlayback) {
+                if (YtfApplication.instance.shouldResumeAfterSystemPause()) {
                     YtfApplication.instance.keepPlaybackAlive()
                     return
                 }
@@ -568,7 +571,7 @@ fun YtfScreen(
 
             override fun onStop(session: GeckoSession, mediaSession: MediaSession) {
                 if (miniSession != null && session !== miniSession) return
-                if (!YtfApplication.instance.appInForeground && YtfApplication.instance.holdPlayback) {
+                if (YtfApplication.instance.shouldResumeAfterSystemPause()) {
                     YtfApplication.instance.keepPlaybackAlive()
                     return
                 }
@@ -577,7 +580,7 @@ fun YtfScreen(
 
             override fun onDeactivated(session: GeckoSession, mediaSession: MediaSession) {
                 if (miniSession != null && session !== miniSession) return
-                if (!YtfApplication.instance.appInForeground && YtfApplication.instance.holdPlayback) {
+                if (YtfApplication.instance.shouldResumeAfterSystemPause()) {
                     YtfApplication.instance.keepPlaybackAlive()
                     return
                 }

@@ -220,6 +220,7 @@
 
   function skipAds() {
     installPageAdGuard();
+    installPagePlaybackGuard();
     const playing = adPlaying();
     hideAdNodes();
     if (!playing) {
@@ -267,8 +268,84 @@
   }
 
   function shouldHoldPlayback() {
-    if (adPlaying()) return false;
-    return keepAlive || shouldUseMiniLayout() || (!appInForeground && isWatchPage() && !userPaused);
+    if (adPlaying() || userPaused) return false;
+    return keepAlive || shouldUseMiniLayout() || isWatchPage() || !appInForeground;
+  }
+
+  function reportUserPaused(paused) {
+    userPaused = Boolean(paused);
+    try {
+      browser.runtime.sendMessage({ type: "playback", userPaused: userPaused });
+    } catch (error) {
+      // Native bridge may still be starting.
+    }
+  }
+
+  function installPagePlaybackGuard() {
+    const page = window.wrappedJSObject;
+    if (!page || typeof exportFunction !== "function") return;
+    try {
+      const mediaProto = page.HTMLMediaElement && page.HTMLMediaElement.prototype;
+      if (mediaProto && !mediaProto.__ytfPauseGuard) {
+        const originalPause = mediaProto.pause;
+        exportFunction(
+          function () {
+            if (!adPlaying() && shouldHoldPlayback() && isWatchPage()) return;
+            return originalPause.apply(this, arguments);
+          },
+          mediaProto,
+          { defineAs: "pause" },
+        );
+        mediaProto.__ytfPauseGuard = true;
+      }
+    } catch (error) {
+      // Page media methods may not be writable yet.
+    }
+    try {
+      const doc = page.document;
+      if (doc && !doc.__ytfVisibilityGuard) {
+        const hiddenDesc =
+          Object.getOwnPropertyDescriptor(page.Document.prototype, "hidden") ||
+          Object.getOwnPropertyDescriptor(Document.prototype, "hidden");
+        const stateDesc =
+          Object.getOwnPropertyDescriptor(page.Document.prototype, "visibilityState") ||
+          Object.getOwnPropertyDescriptor(Document.prototype, "visibilityState");
+        Object.defineProperty(doc, "hidden", {
+          configurable: true,
+          get: exportFunction(function () {
+            if (spoofVisible()) return false;
+            return hiddenDesc && hiddenDesc.get ? hiddenDesc.get.call(doc) : false;
+          }),
+        });
+        Object.defineProperty(doc, "visibilityState", {
+          configurable: true,
+          get: exportFunction(function () {
+            if (spoofVisible()) return "visible";
+            return stateDesc && stateDesc.get ? stateDesc.get.call(doc) : "visible";
+          }),
+        });
+        doc.__ytfVisibilityGuard = true;
+      }
+    } catch (error) {
+      // Some pages lock visibility properties.
+    }
+    try {
+      const player = page.document && page.document.getElementById("movie_player");
+      if (player && typeof player.pauseVideo === "function" && !player.__ytfPatched) {
+        const originalPauseVideo = player.pauseVideo;
+        exportFunction(
+          function () {
+            if (shouldHoldPlayback() && !userPaused) return;
+            return originalPauseVideo.call(player);
+          },
+          player,
+          { defineAs: "pauseVideo" },
+        );
+        player.__ytfPatched = true;
+      }
+    } catch (error) {
+      // Player API may not be ready yet.
+    }
   }
 
   function spoofVisible() {
@@ -373,7 +450,7 @@
       }
     }
     if (!video) {
-      if (!userPaused) resumeIfNeeded();
+      if (!userPaused) resumeAfterRestore();
       return;
     }
     const time = video.currentTime;
@@ -387,8 +464,25 @@
           // Some streams reject seeks while restoring.
         }
       }
-      if (!userPaused) resumeIfNeeded();
+      if (!userPaused) resumeAfterRestore();
     });
+  }
+
+  function resumeAfterRestore() {
+    if (userPaused || adPlaying() || !isWatchPage()) return;
+    const api = playerApi();
+    const video = videoEl();
+    if (api) {
+      try {
+        api.playVideo();
+      } catch (error) {
+        // Player API may not be ready yet.
+      }
+    }
+    if (video && video.paused) {
+      const play = video.play();
+      if (play && typeof play.catch === "function") play.catch(() => {});
+    }
   }
 
   function playerState() {
@@ -708,7 +802,7 @@
     (event) => {
       const video = event.target;
       if (video && video.tagName === "VIDEO" && isWatchPage()) {
-        userPaused = false;
+        reportUserPaused(false);
       }
     },
     true,
@@ -721,7 +815,7 @@
       if (!target || !target.closest) return;
       if (target.closest(".ytp-play-button, .ytp-pause-overlay, button[aria-label*='Pause' i], button[aria-label*='Play' i]")) {
         const video = videoEl();
-        userPaused = Boolean(video && !video.paused);
+        reportUserPaused(Boolean(video && !video.paused));
       }
     },
     true,
@@ -735,7 +829,7 @@
         miniMode = Boolean(message.enabled) && isWatchPage();
         applyMiniLayout();
         if (miniMode) {
-          userPaused = false;
+          reportUserPaused(false);
           resumeIfNeeded();
         }
         port.postMessage({ type: "mini-result", handled: true });
@@ -757,18 +851,28 @@
       }
       if (message.action === "foreground") {
         restoreVideoSurface();
+        if (!userPaused) resumeAfterRestore();
         port.postMessage({ type: "foreground-result", handled: true });
         return;
       }
       if (message.action === "play") {
-        userPaused = false;
+        reportUserPaused(false);
+        resumeAfterRestore();
         resumeIfNeeded();
         return;
       }
       if (message.action === "pause") {
-        userPaused = true;
+        reportUserPaused(true);
         const video = videoEl();
         if (video) HTMLMediaElement.prototype.pause.call(video);
+        const api = playerApi();
+        if (api && typeof api.pauseVideo === "function") {
+          try {
+            api.pauseVideo();
+          } catch (error) {
+            // Player API may not be ready yet.
+          }
+        }
         return;
       }
       if (message.action === "back") {
@@ -785,6 +889,7 @@
   }
 
   installPageAdGuard();
+  installPagePlaybackGuard();
   patchPlayerPause();
   applyMiniLayout();
   scrub();

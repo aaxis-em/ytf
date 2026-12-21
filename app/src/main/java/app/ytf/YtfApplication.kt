@@ -70,6 +70,14 @@ class YtfApplication : Application() {
     var shuttingDown: Boolean = false
         private set
 
+    @Volatile
+    var userPaused: Boolean = false
+        private set
+
+    @Volatile
+    var playbackTransitionUntil: Long = 0
+        private set
+
     override fun onCreate() {
         super.onCreate()
         instance = this
@@ -257,26 +265,38 @@ class YtfApplication : Application() {
         }
     }
 
+    fun beginPlaybackTransition(windowMs: Long = 1800L) {
+        playbackTransitionUntil = System.currentTimeMillis() + windowMs
+    }
+
+    fun inPlaybackTransition(): Boolean {
+        return System.currentTimeMillis() < playbackTransitionUntil
+    }
+
     fun keepPlaybackAlive() {
-        if (shuttingDown) return
+        if (shuttingDown || userPaused) return
+        beginPlaybackTransition()
+        if (mediaPlaying || holdPlayback) holdPlayback = true
         mainSession?.setActive(true)
         spareSession?.setActive(true)
         mainSession?.setPriorityHint(org.mozilla.geckoview.GeckoSession.PRIORITY_HIGH)
         spareSession?.setPriorityHint(org.mozilla.geckoview.GeckoSession.PRIORITY_HIGH)
         setKeepAlive(true)
-        if (!holdPlayback) return
+        if (!appInForeground) PlaybackService.start(this)
+        if (!holdPlayback && !mediaPlaying) return
         resumePlayback()
         val epoch = playbackEpoch
         cancelKeepAliveJobs()
-        listOf(40L, 120L, 280L, 560L, 1000L).forEach { wait ->
+        listOf(0L, 40L, 120L, 280L, 560L, 1000L, 1600L).forEach { wait ->
             val job = Runnable {
-                if (shuttingDown || epoch != playbackEpoch || !holdPlayback) return@Runnable
+                if (shuttingDown || userPaused || epoch != playbackEpoch) return@Runnable
+                if (!holdPlayback && !mediaPlaying && !inPlaybackTransition()) return@Runnable
                 mainSession?.setActive(true)
                 spareSession?.setActive(true)
                 resumePlayback()
             }
             keepAliveJobs.add(job)
-            mainHandler.postDelayed(job, wait)
+            if (wait == 0L) mainHandler.post(job) else mainHandler.postDelayed(job, wait)
         }
     }
 
@@ -285,6 +305,7 @@ class YtfApplication : Application() {
         playbackEpoch += 1
         cancelKeepAliveJobs()
         holdPlayback = false
+        userPaused = true
         setKeepAlive(false)
         pausePlayback()
         mediaSession = null
@@ -304,8 +325,9 @@ class YtfApplication : Application() {
     }
 
     fun notifyForeground() {
+        beginPlaybackTransition()
         postToShell(org.json.JSONObject().put("action", "foreground"))
-        if (holdPlayback) resumePlayback()
+        if (!userPaused && (holdPlayback || mediaPlaying)) resumePlayback()
     }
 
     fun notifyBackground() {
@@ -324,6 +346,8 @@ class YtfApplication : Application() {
     }
 
     fun resumePlayback(session: org.mozilla.geckoview.GeckoSession? = null) {
+        if (shuttingDown) return
+        userPaused = false
         holdPlayback = true
         mediaSession?.play()
         postToShell(org.json.JSONObject().put("action", "play"), session)
@@ -331,6 +355,7 @@ class YtfApplication : Application() {
     }
 
     fun pausePlayback(session: org.mozilla.geckoview.GeckoSession? = null) {
+        userPaused = true
         holdPlayback = false
         mediaSession?.pause()
         postToShell(org.json.JSONObject().put("action", "pause"), session)
@@ -340,8 +365,9 @@ class YtfApplication : Application() {
     fun updateMediaPlaying(playing: Boolean) {
         mediaPlaying = playing
         if (playing) {
+            userPaused = false
             holdPlayback = true
-            setKeepAlive(true)
+            if (!appInForeground) setKeepAlive(true)
         }
     }
 
@@ -350,8 +376,14 @@ class YtfApplication : Application() {
     }
 
     fun markUserPaused() {
+        userPaused = true
         holdPlayback = false
         mediaPlaying = false
+    }
+
+    fun shouldResumeAfterSystemPause(): Boolean {
+        if (shuttingDown || userPaused) return false
+        return holdPlayback || mediaPlaying || inPlaybackTransition()
     }
 
     private fun postToShell(
@@ -391,6 +423,15 @@ class YtfApplication : Application() {
             val overlayValue = readOverlay(message)
             if (overlayValue != null) {
                 overlayOpen = overlayValue
+            }
+            val pausedValue = readUserPaused(message)
+            if (pausedValue != null) {
+                Handler(Looper.getMainLooper()).post {
+                    if (pausedValue) markUserPaused() else {
+                        userPaused = false
+                        holdPlayback = true
+                    }
+                }
             }
             return null
         }
@@ -441,6 +482,14 @@ class YtfApplication : Application() {
         }
     }
 
+    private fun readUserPaused(message: Any): Boolean? {
+        return when (message) {
+            is org.json.JSONObject -> if (message.has("userPaused")) message.optBoolean("userPaused") else null
+            is Map<*, *> -> message["userPaused"] as? Boolean
+            else -> null
+        }
+    }
+
     companion object {
         private const val TAG = "YTF"
         private const val PREFS = "ytf"
@@ -449,7 +498,7 @@ class YtfApplication : Application() {
         const val ADBLOCK_LOCATION = "resource://android/assets/addons/adblocker-ultimate/"
         const val SHELL_ID = "shell@ytf.app"
         const val SHELL_LOCATION = "resource://android/assets/addons/ytf-shell/"
-        const val SHELL_VERSION = "1.2.13"
+        const val SHELL_VERSION = "1.2.14"
 
         lateinit var instance: YtfApplication
             private set

@@ -10,9 +10,12 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 
 class PlaybackService : Service() {
+    private var wakeLock: PowerManager.WakeLock? = null
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -30,6 +33,7 @@ class PlaybackService : Service() {
             }
         }
         startInForeground()
+        holdWakeLock()
         return START_NOT_STICKY
     }
 
@@ -44,13 +48,29 @@ class PlaybackService : Service() {
         }
         stopForeground(STOP_FOREGROUND_REMOVE)
         notificationManager().cancel(NOTIFICATION_ID)
+        releaseWakeLock()
         super.onDestroy()
+    }
+
+    private fun holdWakeLock() {
+        if (wakeLock?.isHeld == true) return
+        val manager = getSystemService(PowerManager::class.java) ?: return
+        wakeLock = manager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ytf:playback").apply {
+            setReferenceCounted(false)
+            acquire(4 * 60 * 60 * 1000L)
+        }
+    }
+
+    private fun releaseWakeLock() {
+        runCatching { if (wakeLock?.isHeld == true) wakeLock?.release() }
+        wakeLock = null
     }
 
     private fun clearPlaybackAndNotification() {
         YtfApplication.instance.stopPlaybackAndClear()
         stopForeground(STOP_FOREGROUND_REMOVE)
         notificationManager().cancel(NOTIFICATION_ID)
+        releaseWakeLock()
         stopSelf()
     }
 

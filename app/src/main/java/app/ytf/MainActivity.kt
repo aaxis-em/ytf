@@ -1,6 +1,9 @@
 package app.ytf
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -40,6 +43,25 @@ class MainActivity : ComponentActivity() {
     private var pendingUrl by mutableStateOf<String?>(null)
     private var runtime by mutableStateOf<GeckoRuntime?>(null)
     private var watching by mutableStateOf(false)
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val action = intent?.action ?: return
+            val app = YtfApplication.instance
+            if (action == Intent.ACTION_SCREEN_OFF) {
+                app.appInForeground = false
+                app.beginPlaybackTransition()
+                app.notifyBackground()
+                if (watching || app.mediaPlaying || app.holdPlayback) {
+                    app.keepPlaybackAlive()
+                }
+            } else if (action == Intent.ACTION_SCREEN_ON || action == Intent.ACTION_USER_PRESENT) {
+                app.beginPlaybackTransition()
+                if (!app.userPaused && (watching || app.mediaPlaying || app.holdPlayback)) {
+                    app.keepPlaybackAlive()
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,6 +94,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        val screenFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(screenReceiver, screenFilter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(screenReceiver, screenFilter)
+        }
         val app = application as YtfApplication
         val created = app.startRuntime()
         lifecycleScope.launch {
@@ -93,48 +125,57 @@ class MainActivity : ComponentActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        YtfApplication.instance.appInForeground = false
-        if (watching || YtfApplication.instance.mediaPlaying || YtfApplication.instance.holdPlayback) {
-            YtfApplication.instance.keepPlaybackAlive()
-        }
+        armBackgroundPlayback()
     }
 
     override fun onPause() {
-        YtfApplication.instance.appInForeground = false
-        YtfApplication.instance.notifyBackground()
-        if (watching || YtfApplication.instance.mediaPlaying || YtfApplication.instance.holdPlayback) {
-            YtfApplication.instance.keepPlaybackAlive()
-        }
+        armBackgroundPlayback()
         super.onPause()
     }
 
     override fun onStop() {
-        YtfApplication.instance.appInForeground = false
-        if (watching || YtfApplication.instance.mediaPlaying || YtfApplication.instance.holdPlayback) {
-            YtfApplication.instance.keepPlaybackAlive()
-        }
+        armBackgroundPlayback()
         super.onStop()
     }
 
     override fun onResume() {
         super.onResume()
-        YtfApplication.instance.allowPlaybackAgain()
-        YtfApplication.instance.appInForeground = true
+        val app = YtfApplication.instance
+        app.allowPlaybackAgain()
+        app.appInForeground = true
+        app.beginPlaybackTransition()
         PlaybackService.stop(this)
         PlaybackService.cancelNotifications(this)
-        YtfApplication.instance.mainSession?.setActive(true)
-        YtfApplication.instance.spareSession?.setActive(true)
-        YtfApplication.instance.notifyForeground()
+        app.mainSession?.setActive(true)
+        app.spareSession?.setActive(true)
+        app.notifyForeground()
+        if (!app.userPaused && (watching || app.holdPlayback || app.mediaPlaying)) {
+            app.resumePlayback()
+        }
         // Keep-alive is only for background or the in-app mini player.
         // Leaving it on during a normal watch keeps ads from pausing or skipping.
-        YtfApplication.instance.setKeepAlive(false)
+        app.setKeepAlive(false)
+        if (!app.userPaused && (watching || app.holdPlayback || app.mediaPlaying)) {
+            app.resumePlayback()
+        }
     }
 
     override fun onDestroy() {
+        runCatching { unregisterReceiver(screenReceiver) }
         if (isFinishing) {
             YtfApplication.instance.shutdownPlayback()
         }
         super.onDestroy()
+    }
+
+    private fun armBackgroundPlayback() {
+        val app = YtfApplication.instance
+        app.appInForeground = false
+        app.beginPlaybackTransition()
+        app.notifyBackground()
+        if (watching || app.mediaPlaying || app.holdPlayback) {
+            app.keepPlaybackAlive()
+        }
     }
 
     private fun onWatchingChange(value: Boolean) {
