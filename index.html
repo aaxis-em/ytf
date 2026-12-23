@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YTF — Android Adblocker Client for YouTube Without Ads (GeckoView APK)</title>
+  <meta name="description" content="YTF is an unofficial Android app using Mozilla GeckoView with AdBlocker Ultimate bundled as a real Firefox WebExtension to browse m.youtube.com with fewer ads, no URL bar, and native tabs. Download the arm64-v8a APK.">
+  <meta name="keywords" content="adblocker for android, youtube without ads android, android ad blocker apk, adblocker ultimate android, firefox webextension android, geckoview youtube client, youtube adblock apk, sideload youtube client, ytf apk">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="YTF">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://aaxis-em.github.io/ytf/">
+
+  <!-- Open Graph / link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aaxis-em.github.io/ytf/">
+  <meta property="og:title" content="YTF — Android Adblocker Client for YouTube Without Ads">
+  <meta property="og:description" content="Unofficial GeckoView-based Android app bundling AdBlocker Ultimate 4.4.7 as a real Firefox WebExtension for m.youtube.com. Download the arm64-v8a APK.">
+  <meta property="og:site_name" content="YTF">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="YTF — Android Adblocker Client for YouTube Without Ads">
+  <meta name="twitter:description" content="Unofficial GeckoView Android app with AdBlocker Ultimate bundled as a Firefox WebExtension for m.youtube.com.">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "YTF",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Android 8.0+ (arm64-v8a)",
+      "softwareVersion": "1.0.0",
+      "fileSize": "146.4 MB",
+      "description": "Unofficial YouTube-only Android app built on Mozilla GeckoView with AdBlocker Ultimate 4.4.7 bundled as a Firefox WebExtension for browsing m.youtube.com without standard browser ads.",
+      "downloadUrl": "https://github.com/aaxis-em/ytf/releases/latest/download/base.apk",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does YTF work as an adblocker for Android on YouTube?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YTF runs m.youtube.com inside Mozilla GeckoView, the same engine as Firefox for Android, and loads AdBlocker Ultimate 4.4.7 as a real Firefox WebExtension alongside a small shell extension that hides open-app banners."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I watch YouTube without ads using Android WebView or Chrome?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android System WebView and Chrome for Android cannot load Chrome or Firefox browser extensions like AdBlocker Ultimate. GeckoView supports real Firefox WebExtensions, which is why YTF uses it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will YouTube still show anti-adblock prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTube may still show anti-adblock prompts. That is a YouTube-side check rather than a missing extension install."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install the YTF APK on Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download base.apk on an arm64-v8a Android 8.0+ phone, allow installing unknown apps for your browser or file manager when prompted, and tap Install. You can also install over USB with adb. Play Store listing is unlikely while ads are blocked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is YTF affiliated with YouTube or AdBlocker Ultimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. YTF is an unofficial client and is not affiliated with YouTube or AdAvoid. AdBlocker Ultimate is licensed under LGPL-3.0 and the unmodified XPI is kept in third_party/."
+          }
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --surface-elevated: #1c1c20;
+      --border: #2a2a30;
+      --text: #f4f1ea;
+      --muted: #a6a29a;
+      --accent: #e23b2f;
+      --accent-hover: #f0483b;
+      --code-bg: #101013;
+      --radius: 14px;
+      --max-w: 820px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(226, 59, 47, 0.16), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #ff8b82;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(226, 59, 47, 0.28);
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.88rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      border-color: #46464f;
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .download-card {
+      background: linear-gradient(180deg, #1b1717 0%, var(--surface) 100%);
+      border-color: rgba(226, 59, 47, 0.45);
+    }
+
+    .download-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .download-info h2 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+    }
+
+    .download-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 22px rgba(226, 59, 47, 0.3);
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .checksum-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .checksum-row .label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .checksum-row code {
+      flex: 1;
+      min-width: 180px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      word-break: break-all;
+      color: #d9d5cc;
+    }
+
+    .install-steps {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .install-steps li {
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: #f4f1ea;
+    }
+
+    .code-block {
+      position: relative;
+      margin: 12px 0;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 76px 16px 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: #4d4d57;
+    }
+
+    .copy-inline {
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-inline:hover {
+      color: var(--text);
+      border-color: #4d4d57;
+    }
+
+    .section-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .subtle-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .faq-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 28px 16px 56px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .download-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 6.5v11l9.5-5.5z" />
+          </svg>
+        </div>
+        <h1>YTF</h1>
+      </div>
+      <p class="subtitle">
+        A YouTube-only Android app. It opens YouTube in a locked-down GeckoView surface, with AdBlocker Ultimate bundled as a real Firefox WebExtension.
+      </p>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#install-app">Download APK</a>
+        <a href="#why-geckoview">Why GeckoView</a>
+        <a href="#features">What the app does</a>
+        <a href="#build">Build</a>
+        <a href="#install-usb">Install over USB</a>
+        <a href="#notes">Notes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <section id="install-app" class="card download-card">
+      <div class="download-top">
+        <div class="download-info">
+          <h2>Install the Android App</h2>
+          <p>Download and sideload the APK directly on your phone.</p>
+        </div>
+        <a class="btn-primary" href="https://github.com/aaxis-em/ytf/releases/latest/download/base.apk" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2H5Z" />
+          </svg>
+          Download APK (base.apk)
+        </a>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">File</span>
+          <span class="meta-value">base.apk</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Size</span>
+          <span class="meta-value">146.4 MB</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Version</span>
+          <span class="meta-value">1.0.0 (app.ytf)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Architecture</span>
+          <span class="meta-value">arm64-v8a &middot; Android 8.0+</span>
+        </div>
+      </div>
+
+      <div class="checksum-row">
+        <span class="label">SHA-256</span>
+        <code id="apk-sha256">0524044d09dbfd11add5109e68a715438d75900f065d89ccee1890b6582892f7</code>
+        <button class="copy-inline" type="button" data-copy-target="apk-sha256">Copy</button>
+      </div>
+
+      <ol class="install-steps">
+        <li>Tap <strong>Download APK (base.apk)</strong> on your Android device.</li>
+        <li>Open the downloaded file. If prompted, allow your browser or file manager to install unknown apps.</li>
+        <li>Tap <strong>Install</strong> and open <strong>YTF</strong>. First launch takes a moment while GeckoView initializes.</li>
+      </ol>
+    </section>
+
+    <section id="why-geckoview" class="card">
+      <h2>Why GeckoView</h2>
+      <p>
+        AdBlocker Ultimate is a browser extension. It has separate builds for Chrome, Firefox, Edge, Opera, and Yandex. Those builds only run inside those full browsers.
+      </p>
+      <p>
+        Android System WebView cannot load Chrome or Firefox extensions. Chrome for Android also cannot load them. Firefox for Android can.
+      </p>
+      <p>
+        To ship the real extension inside this app, YTF uses Mozilla GeckoView, the same engine as Firefox for Android, and installs AdBlocker Ultimate 4.4.7 from assets.
+      </p>
+    </section>
+
+    <section id="features" class="card">
+      <h2>What the app does</h2>
+      <ul>
+        <li>Opens <code>m.youtube.com</code> with no URL bar</li>
+        <li>Keeps top-level navigation on YouTube and Google sign-in</li>
+        <li>Uses YouTube's Google login so recommendations, subscriptions, and history can follow the signed-in account. This is the YouTube website login, not a separate YouTube Data API OAuth client.</li>
+        <li>Bundles AdBlocker Ultimate and a small shell extension that hides "open app" banners</li>
+        <li>Native Home / Shorts / Search / You tabs</li>
+      </ul>
+    </section>
+
+    <section id="build" class="card">
+      <h2>Build</h2>
+      <div class="code-block">
+        <pre><code id="cmd-build">export ANDROID_HOME=/home/aaxis-em/Android/Sdk
+./gradlew assembleDebug</code></pre>
+        <button class="copy-btn" type="button" data-copy-target="cmd-build">Copy</button>
+      </div>
+      <p class="section-note">
+        The debug APK lands at <code>app/build/outputs/apk/debug/app-debug.apk</code>.
+      </p>
+    </section>
+
+    <section id="install-usb" class="card">
+      <h2>Install on a phone over USB</h2>
+      <ol>
+        <li>On the phone, turn on Developer options and USB debugging.</li>
+        <li>Plug the phone in and accept the RSA prompt.</li>
+        <li>Run:</li>
+      </ol>
+      <div class="code-block">
+        <pre><code id="cmd-usb-script">export ANDROID_HOME=/home/aaxis-em/Android/Sdk
+./scripts/install-usb.sh</code></pre>
+        <button class="copy-btn" type="button" data-copy-target="cmd-usb-script">Copy</button>
+      </div>
+      <p class="section-note">Or install by hand:</p>
+      <div class="code-block">
+        <pre><code id="cmd-adb">adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n app.ytf/.MainActivity</code></pre>
+        <button class="copy-btn" type="button" data-copy-target="cmd-adb">Copy</button>
+      </div>
+      <div class="subtle-box">
+        <p>The debug APK includes only <code>arm64-v8a</code> phone libraries. Emulator <code>x86_64</code> files are left out to keep the install smaller.</p>
+        <p>This machine currently has Android SDK 36, so the app pins GeckoView 146. Newer GeckoView builds need SDK 37.</p>
+      </div>
+    </section>
+
+    <section id="notes" class="card">
+      <h2>Notes</h2>
+      <ul>
+        <li>First launch is slower than a WebView app because GeckoView starts its own engine.</li>
+        <li>The APK is large because it includes GeckoView and the filter lists.</li>
+        <li>YouTube may still show anti-adblock prompts. That is a YouTube-side check, not a missing extension install.</li>
+        <li>Google sign-in runs inside the app. If 2-step verification offers a passkey or phone prompt and stalls, use Try another way and enter an authenticator or SMS code.</li>
+        <li>Sideload this APK. Play Store listing is unlikely while ads are blocked.</li>
+        <li>AdBlocker Ultimate is LGPL-3.0. The unmodified XPI is in <code>third_party/</code>.</li>
+        <li>This is an unofficial client. It is not affiliated with YouTube or AdAvoid.</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="card">
+      <h2>FAQ</h2>
+      <div class="faq-item">
+        <h3>How does YTF work as an adblocker for Android on YouTube?</h3>
+        <p>
+          YTF runs <code>m.youtube.com</code> inside Mozilla GeckoView (the same engine as Firefox for Android) and loads AdBlocker Ultimate 4.4.7 as a real Firefox WebExtension, along with a small shell extension that hides &ldquo;open app&rdquo; banners.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I watch YouTube without ads using Android WebView or Chrome?</h3>
+        <p>
+          Android System WebView and Chrome for Android cannot load Chrome or Firefox browser extensions like AdBlocker Ultimate. GeckoView supports real Firefox WebExtensions, which is why YTF uses it instead of WebView.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Will YouTube still show anti-adblock prompts?</h3>
+        <p>
+          YouTube may still show anti-adblock prompts. That is a YouTube-side check, not a missing extension install.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is this APK sideloaded instead of on Google Play?</h3>
+        <p>
+          Sideload this APK directly (or install over USB with <code>adb</code>). A Google Play Store listing is unlikely while ads are blocked.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Is YTF affiliated with YouTube or AdBlocker Ultimate?</h3>
+        <p>
+          No. This is an unofficial client and is not affiliated with YouTube or AdAvoid. AdBlocker Ultimate is LGPL-3.0, and the unmodified XPI is included in <code>third_party/</code>.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>YTF &mdash; unofficial client, not affiliated with YouTube or AdAvoid.</span>
+      <span><a href="./README.md">README.md</a> &middot; <a href="https://github.com/aaxis-em/ytf/releases/latest/download/base.apk" rel="noopener">base.apk</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll("[data-copy-target]");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (!target) return;
+          const original = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(target.textContent.trim());
+            btn.textContent = "Copied";
+          } catch (_) {
+            const range = document.createRange();
+            range.selectNodeContents(target);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            btn.textContent = "Selected";
+          }
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
